@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Education After 10th (SSLC) — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Complete Guide After SSLC / Class 10</span>
+    <h1>What Can You Study After 10th Standard?</h1>
+    <p>Compare every recognized post-10th pathway in Karnataka &amp; India: PUC (Science, Commerce, Arts, Vocational), Polytechnic Diploma, ITI Trades, NIOS Open Schooling, Skill Programs, and Apprenticeships.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Quick Comparison Table -->
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">At a Glance</span>
+        <h2 class="section-title">Comparing Major Options After 10th</h2>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-bottom:3rem;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Pathway</th>
+            <th>Duration</th>
+            <th>Eligibility (Karnataka / India)</th>
+            <th>Best For</th>
+            <th>Higher Education Unlocked</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PUC (11th &amp; 12th)</strong></td>
+            <td>2 Years</td>
+            <td>SSLC / Class 10 Pass (KSEAB/CBSE/ICSE/NIOS)</td>
+            <td>Academic degrees, Medicine, Engineering, Law, CA, Civil Services</td>
+            <td>All UG Degrees (B.E., MBBS, B.Com, BA, BBA, BCA, B.Arch, LLB)</td>
+          </tr>
+          <tr>
+            <td><strong>Polytechnic Diploma</strong></td>
+            <td>3 Years (6 Sem)</td>
+            <td>SSLC Pass with min 35% (Science &amp; Maths merit via DTE)</td>
+            <td>Hands-on engineering, low Govt fees (~₹4.5k/yr), early tech jobs</td>
+            <td>Direct 2nd-Year B.E./B.Tech via KEA DCET, B.Arch (with Maths)</td>
+          </tr>
+          <tr>
+            <td><strong>ITI (NCVT / DGT)</strong></td>
+            <td>1–2 Years</td>
+            <td>Class 10 Pass (Class 8 for select trades like Welder)</td>
+            <td>Fastest job readiness, Railways/PSUs, electrical/CNC/EV trades</td>
+            <td>2nd-Year Diploma Lateral Entry, KSEAB 12th Equivalency, CITS</td>
+          </tr>
+          <tr>
+            <td><strong>NIOS / Open Schooling</strong></td>
+            <td>Flexible (1–5 Yrs)</td>
+            <td>Class 10 Pass for Senior Secondary (Age 15+)</td>
+            <td>Flexible pace, sports/arts learners, working youth, stream switch</td>
+            <td>Recognized for JEE, NEET, CUET, UPSC &amp; University Degrees</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- A. PUC Section -->
+    <div id="puc-section" style="margin-bottom:3.2rem;">
+      <span class="eyebrow">Option A • Karnataka PUE / 10+2</span>
+      <h2 class="section-title" style="margin-bottom:1.2rem;">PUC / 11th and 12th Streams &amp; Combinations</h2>
+      <div class="grid-2">
+        {% for slug, s in puc_streams.items() %}
+        <div class="card">
+          <div class="card-img-wrap"><img src="{{ s.image }}" alt="{{ s.title }}" loading="lazy"></div>
+          <div class="card-body">
+            <span class="badge badge-blue">{{ s.short_name }}</span>
+            <h3 class="card-title">{{ s.title }}</h3>
+            <p class="card-text">{{ s.intro }}</p>
+            <div style="background:#F8FAFC; border-radius:10px; padding:0.85rem; margin-bottom:1rem; font-size:0.86rem;">
+              <strong>Combinations Covered:</strong>
+              <ul style="margin:0.4rem 0 0; padding-left:1.1rem;">
+                {% for comb in s.combinations %}
+                <li><strong>{{ comb.code }}</strong> — {{ comb.full_form }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a href="{{ url_for('puc_stream', stream_slug=slug) }}" class="btn btn-sm btn-primary">Explore Subject-by-Subject Guide →</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- B. Diploma / Polytechnic -->
+    <div id="diploma-section" style="margin-bottom:3.2rem;">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Option B • DTE Karnataka / AICTE</span>
+          <h2 class="section-title">Polytechnic Diploma Branches</h2>
+          <p class="section-subtitle">3-year (6 semester) technical diplomas offering practical labs, industrial internships, low Govt fees, jobs, and 2nd-year B.E. lateral entry via DCET.</p>
+        </div>
+        <a href="{{ url_for('diploma_iti') }}" class="btn btn-green">After Diploma Guide →</a>
+      </div>
+
+      <div class="grid-2">
+        {% for d in diploma_branches %}
+        <div class="card" style="padding:1.3rem;">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start;">
+            <h3 class="card-title" style="margin:0;">{{ d.name }}</h3>
+            <span class="badge badge-green">{{ d.duration }}</span>
+          </div>
+          <p style="font-size:0.86rem; color:#334155; margin:0.65rem 0 0.4rem;"><strong>Eligibility:</strong> {{ d.eligibility }}</p>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 0.4rem;"><strong>Key Subjects:</strong> {{ d.subjects }}</p>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 0.4rem;"><strong>Practical Training:</strong> {{ d.practical }}</p>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 0.4rem;"><strong>Approximate Fees:</strong> {{ d.fees }}</p>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 0.4rem;"><strong>Job Opportunities:</strong> {{ d.jobs }}</p>
+          <p style="font-size:0.86rem; color:#047857; margin:0;"><strong>Lateral Entry &amp; Further Studies:</strong> {{ d.further_studies }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- C. ITI Section -->
+    <div id="iti-section" style="margin-bottom:3.2rem;">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Option C • DGT / NCVT &amp; Karnataka DITE</span>
+          <h2 class="section-title">Industrial Training Institute (ITI) Trades</h2>
+          <p class="section-subtitle">70%+ practical workshop training leading to the National Trade Certificate (NTC), paid NAPS apprenticeships, PSU/Railway recruitment, and Diploma lateral entry.</p>
+        </div>
+        <a href="{{ url_for('diploma_iti') }}" class="btn btn-outline">After ITI Progression →</a>
+      </div>
+
+      <div class="grid-3">
+        {% for t in iti_trades %}
+        <div class="card" style="padding:1.25rem;">
+          <span class="badge badge-amber" style="align-self:flex-start;">{{ t.duration }}</span>
+          <h3 class="card-title">{{ t.name }}</h3>
+          <p style="font-size:0.85rem; color:#334155; margin:0 0 0.4rem;"><strong>Qualification:</strong> {{ t.eligibility }}</p>
+          <p style="font-size:0.85rem; color:#334155; margin:0 0 0.4rem;"><strong>Practical Work:</strong> {{ t.practical }}</p>
+          <p style="font-size:0.85rem; color:#334155; margin:0 0 0.4rem;"><strong>Apprenticeship:</strong> {{ t.apprenticeship }}</p>
+          <p style="font-size:0.85rem; color:#334155; margin:0 0 0.4rem;"><strong>Employment:</strong> {{ t.jobs }}</p>
+          <p style="font-size:0.85rem; color:#047857; margin:0;"><strong>Further Education:</strong> {{ t.further_ed }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- D. Other Educational Options -->
+    <div id="other-section">
+      <span class="eyebrow">Option D • Flexible &amp; Skill-First Pathways</span>
+      <h2 class="section-title" style="margin-bottom:1.2rem;">NIOS, Open Schooling, Skill Programs &amp; Certificates</h2>
+      <div class="grid-2">
+        {% for o in other_options %}
+        <div class="card" style="padding:1.3rem;">
+          <span class="badge badge-blue" style="align-self:flex-start;">{{ o.body }}</span>
+          <h3 class="card-title">{{ o.title }}</h3>
+          <p style="font-size:0.88rem; color:#334155; margin:0 0 0.5rem;">{{ o.description }}</p>
+          <p style="font-size:0.85rem; color:#475569; margin:0 0 0.35rem;"><strong>Who Should Choose It:</strong> {{ o.who_for }}</p>
+          <p style="font-size:0.85rem; color:#047857; margin:0;"><strong>Official Recognition:</strong> {{ o.recognition }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="source-box" style="margin-top:1.8rem;">
+        <strong>Sources:</strong> Department of Pre-University Education Karnataka (pue.karnataka.gov.in), DTE Karnataka (dtek.karnataka.gov.in), Directorate General of Training (dgt.gov.in), NIOS (nios.ac.in). <strong>Last Verified:</strong> December 2026.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

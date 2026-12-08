@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Visual Career Roadmaps — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Step-by-Step Educational Journeys</span>
+    <h1>Interactive Visual Career Roadmaps</h1>
+    <p>See how students progress from 10th Standard (SSLC) through Diploma, ITI, PUC Science, Commerce, and Arts all the way to fulfilling careers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Master Pathways After 10th SVG Infographic -->
+    <div class="card" style="padding:1.5rem; margin-bottom:2.2rem; background:linear-gradient(135deg, #F0F7FF, #ECFDF5);">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:0.8rem;">Master Infographic: All Pathways After 10th Standard</h2>
+      <svg viewBox="0 0 960 280" width="100%" role="img" aria-label="Master educational pathways after 10th standard">
+        <rect x="20" y="105" width="150" height="70" rx="14" fill="#0A2342"/>
+        <text x="95" y="137" text-anchor="middle" fill="#FFF" font-size="15" font-weight="bold">10th / SSLC</text>
+        <text x="95" y="157" text-anchor="middle" fill="#6EE7B7" font-size="11">Starting Milestone</text>
+
+        <path d="M170 140 C220 140 210 42 260 42" fill="none" stroke="#1D4ED8" stroke-width="3"/>
+        <path d="M170 140 C220 140 210 108 260 108" fill="none" stroke="#059669" stroke-width="3"/>
+        <path d="M170 140 C220 140 210 174 260 174" fill="none" stroke="#0D9488" stroke-width="3"/>
+        <path d="M170 140 C220 140 210 240 260 240" fill="none" stroke="#D97706" stroke-width="3"/>
+
+        <rect x="260" y="14" width="240" height="54" rx="10" fill="#1D4ED8"/>
+        <text x="380" y="38" text-anchor="middle" fill="#FFF" font-size="13" font-weight="bold">PUC Science (PCMB/PCMC/PCMS)</text>
+        <text x="380" y="55" text-anchor="middle" fill="#DBEAFE" font-size="11">→ KCET / JEE / NEET / NATA / NDA</text>
+
+        <rect x="260" y="80" width="240" height="54" rx="10" fill="#059669"/>
+        <text x="380" y="104" text-anchor="middle" fill="#FFF" font-size="13" font-weight="bold">PUC Commerce &amp; Arts</text>
+        <text x="380" y="121" text-anchor="middle" fill="#D1FAE5" font-size="11">→ CA / CS / B.Com / CLAT / UPSC</text>
+
+        <rect x="260" y="146" width="240" height="54" rx="10" fill="#0F766E"/>
+        <text x="380" y="170" text-anchor="middle" fill="#FFF" font-size="13" font-weight="bold">3-Yr Polytechnic Diploma</text>
+        <text x="380" y="187" text-anchor="middle" fill="#CCFBF1" font-size="11">→ KEA DCET (2nd Yr B.E.) / JE Job</text>
+
+        <rect x="260" y="212" width="240" height="54" rx="10" fill="#D97706"/>
+        <text x="380" y="236" text-anchor="middle" fill="#FFF" font-size="13" font-weight="bold">1–2 Yr ITI / NIOS / Skill India</text>
+        <text x="380" y="253" text-anchor="middle" fill="#FEF3C7" font-size="11">→ NAPS Apprenticeship / Diploma / Degree</text>
+
+        <line x1="500" y1="41" x2="620" y2="85" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="500" y1="107" x2="620" y2="107" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="500" y1="173" x2="620" y2="173" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="500" y1="239" x2="620" y2="205" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <rect x="620" y="45" width="310" height="190" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="775" y="82" text-anchor="middle" fill="#0F3D75" font-size="15" font-weight="bold">Higher Education &amp; Careers</text>
+        <text x="775" y="112" text-anchor="middle" fill="#334155" font-size="12">• UG: B.E., MBBS, B.Com, BA, LLB, B.Des</text>
+        <text x="775" y="138" text-anchor="middle" fill="#334155" font-size="12">• PG: M.Tech, MBA, MCA, M.Sc., Ph.D.</text>
+        <text x="775" y="164" text-anchor="middle" fill="#334155" font-size="12">• Public Service: UPSC, KPSC, PSU, Defence</text>
+        <text x="775" y="190" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">• Skilled Trades &amp; Entrepreneurship</text>
+      </svg>
+    </div>
+
+    {% for rm in roadmaps %}
+    <div class="roadmap-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <h3 class="card-title" style="font-size:1.25rem; margin:0;">{{ rm.title }}</h3>
+        <span class="badge badge-green">{{ rm.tag }}</span>
+      </div>
+      <div class="roadmap-flow">
+        {% for st in rm.steps %}
+        <div class="roadmap-step">
+          <span class="roadmap-num">{{ loop.index }}</span>
+          <h4>{{ st.stage }}</h4>
+          <p>{{ st.detail }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

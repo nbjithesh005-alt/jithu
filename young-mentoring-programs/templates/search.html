@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% if q %}: {{ q }}{% endif %} — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Platform-Wide Search</span>
+    <h1>Search Courses, Subjects, Careers, Exams &amp; Colleges</h1>
+    <form action="{{ url_for('search') }}" method="GET" class="search-box" style="max-width:650px; margin-top:1rem;">
+      <input type="text" name="q" value="{{ q }}" placeholder="Try: PCMB, Diploma Civil, KCET, MBBS, SSP, UVCE..." aria-label="Search query">
+      <button type="submit" class="btn btn-green">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if not q %}
+      <p style="color:#475569;">Enter any keyword above — such as a PUC combination (<code>PCMC</code>, <code>CEBA</code>), Diploma branch, ITI trade, degree, entrance exam, college district, or scholarship.</p>
+    {% elif total == 0 %}
+      <div class="card" style="padding:2rem; text-align:center;">
+        <h3>No results found for "{{ q }}"</h3>
+        <p style="color:#64748B;">Try shorter keywords like <code>Engineering</code>, <code>Diploma</code>, <code>Commerce</code>, <code>KCET</code>, or <code>Bengaluru</code>.</p>
+      </div>
+    {% else %}
+      <p style="margin-bottom:1.5rem; color:#334155;">Found <strong>{{ total }}</strong> matching entries for "<strong>{{ q }}</strong>".</p>
+
+      {% if results.courses %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Courses ({{ results.courses|length }})</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {% for c in results.courses %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-blue">{{ c.level }} • {{ c.stream }}</span>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.description|truncate(110, False, '...') }}</p>
+          <a href="{{ url_for('course_detail', slug=c.slug) }}" class="btn btn-sm btn-primary">View Course →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.puc_matches %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">PUC Combinations ({{ results.puc_matches|length }})</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {% for pm in results.puc_matches %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-green">PUC {{ pm.stream_title }}</span>
+          <h3 class="card-title">{{ pm.code }} — {{ pm.full_form }}</h3>
+          <p class="card-text">{{ pm.what_you_learn }}</p>
+          <a href="{{ url_for('puc_stream', stream_slug=pm.stream) }}" class="btn btn-sm btn-outline">Open Stream Guide →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.diploma_matches or results.iti_matches %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Diploma Branches &amp; ITI Trades</h2>
+      <div class="grid-2" style="margin-bottom:2rem;">
+        {% for dm in results.diploma_matches %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-green">Polytechnic Diploma</span>
+          <h3 class="card-title">{{ dm.name }}</h3>
+          <p class="card-text">{{ dm.subjects }}</p>
+          <a href="{{ url_for('after_10th') }}#diploma-section" class="btn btn-sm btn-outline">View in After 10th →</a>
+        </div>
+        {% endfor %}
+        {% for im in results.iti_matches %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-amber">ITI Trade</span>
+          <h3 class="card-title">{{ im.name }}</h3>
+          <p class="card-text">{{ im.practical }}</p>
+          <a href="{{ url_for('after_10th') }}#iti-section" class="btn btn-sm btn-outline">View in After 10th →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.careers %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Careers ({{ results.careers|length }})</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {% for cr in results.careers %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-green">{{ cr.category }}</span>
+          <h3 class="card-title">{{ cr.title }}</h3>
+          <p class="card-text">{{ cr.summary }}</p>
+          <a href="{{ url_for('career_detail', slug=cr.slug) }}" class="btn btn-sm btn-outline">View Career →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.exams %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Entrance Exams ({{ results.exams|length }})</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {% for ex in results.exams %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-blue">{{ ex.short_name }}</span>
+          <h3 class="card-title">{{ ex.name }}</h3>
+          <p class="card-text">{{ ex.purpose|truncate(100, False, '...') }}</p>
+          <a href="{{ url_for('exams') }}#{{ ex.slug }}" class="btn btn-sm btn-outline">View Exam →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.colleges %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Colleges ({{ results.colleges|length }})</h2>
+      <div class="grid-2" style="margin-bottom:2rem;">
+        {% for col in results.colleges %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-blue">{{ col.institution_type }} • {{ col.district }}</span>
+          <h3 class="card-title">{{ col.name }}</h3>
+          <p class="card-text">{{ col.courses_offered }}</p>
+          <a href="{{ url_for('colleges', course=q) }}" class="btn btn-sm btn-outline">Open in College Finder →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if results.scholarships %}
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:0.8rem;">Scholarships ({{ results.scholarships|length }})</h2>
+      <div class="grid-2">
+        {% for sc in results.scholarships %}
+        <div class="card" style="padding:1.2rem;">
+          <span class="badge badge-green">{{ sc.category }}</span>
+          <h3 class="card-title">{{ sc.title }}</h3>
+          <p class="card-text">{{ sc.benefit_summary }}</p>
+          <a href="{{ url_for('scholarships') }}" class="btn btn-sm btn-outline">View Scholarships →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

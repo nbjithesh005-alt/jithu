@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="AGRICULTURE &amp; BIOTECH">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="710" cy="70" r="110" fill="#FBBF24" fill-opacity="0.14"/>
+  <circle cx="80" cy="390" r="130" fill="#FFFFFF" fill-opacity="0.07"/>
+  
+            <circle cx="240" cy="215" r="76" fill="#FFFFFF" fill-opacity="0.16"/>
+            <path d="M240 315 L240 165" stroke="#D1FAE5" stroke-width="6" stroke-linecap="round"/>
+            <path d="M240 245 C200 235 180 200 205 180 C225 185 238 215 240 245 Z" fill="#A7F3D0"/>
+            <path d="M240 220 C280 210 300 175 275 155 C255 160 242 190 240 220 Z" fill="#FDE68A"/>
+            <rect x="380" y="135" width="280" height="205" rx="16" fill="#FFFFFF" fill-opacity="0.96"/>
+            <rect x="408" y="165" width="160" height="14" rx="7" fill="#065F46"/>
+            <rect x="408" y="195" width="220" height="10" rx="5" fill="#047857" fill-opacity="0.4"/>
+            <rect x="408" y="217" width="195" height="10" rx="5" fill="#047857" fill-opacity="0.4"/>
+            <rect x="408" y="260" width="102" height="48" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+            <text x="459" y="289" text-anchor="middle" fill="#065F46" font-size="13" font-weight="bold" font-family="sans-serif">KCET Agri</text>
+            <rect x="526" y="260" width="102" height="48" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+            <text x="577" y="289" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="bold" font-family="sans-serif">Biotech</text>
+        
+  <text x="400" y="390" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">AGRICULTURE &amp; BIOTECH</text>
+  <text x="400" y="418" text-anchor="middle" fill="#E2E8F0" font-size="14" font-family="system-ui, -apple-system, sans-serif">B.Sc. Agriculture • Agronomy • Food &amp; Life Sciences</text>
+</svg>

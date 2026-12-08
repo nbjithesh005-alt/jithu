@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ITI &amp; SKILLED TRADES">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#114B5F"/>
+      <stop offset="100%" stop-color="#1A759F"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="710" cy="70" r="110" fill="#F59E0B" fill-opacity="0.14"/>
+  <circle cx="80" cy="390" r="130" fill="#FFFFFF" fill-opacity="0.07"/>
+  
+            <circle cx="280" cy="235" r="88" fill="#FFFFFF" fill-opacity="0.12" stroke="#FDE68A" stroke-width="4" stroke-dasharray="14 8"/>
+            <circle cx="280" cy="235" r="52" fill="#F59E0B" fill-opacity="0.92"/>
+            <path d="M268 205 L292 205 L280 232 L298 232 L264 270 L274 240 L258 240 Z" fill="#0F172A"/>
+            <rect x="415" y="138" width="265" height="196" rx="16" fill="#FFFFFF" fill-opacity="0.95"/>
+            <rect x="440" y="165" width="215" height="22" rx="6" fill="#114B5F"/>
+            <circle cx="465" cy="218" r="14" fill="#10B981"/>
+            <rect x="492" y="210" width="145" height="10" rx="5" fill="#1E293B" fill-opacity="0.75"/>
+            <circle cx="465" cy="256" r="14" fill="#2563EB"/>
+            <rect x="492" y="248" width="125" height="10" rx="5" fill="#1E293B" fill-opacity="0.75"/>
+            <circle cx="465" cy="294" r="14" fill="#F59E0B"/>
+            <rect x="492" y="286" width="155" height="10" rx="5" fill="#1E293B" fill-opacity="0.75"/>
+        
+  <text x="400" y="390" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">ITI &amp; SKILLED TRADES</text>
+  <text x="400" y="418" text-anchor="middle" fill="#E2E8F0" font-size="14" font-family="system-ui, -apple-system, sans-serif">Electrician • Fitter • COPA • Welder • EV Tech</text>
+</svg>

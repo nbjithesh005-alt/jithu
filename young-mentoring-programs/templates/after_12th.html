@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Courses After 2nd PUC / 12th — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Higher Education Directory</span>
+    <h1>Courses Available After 2nd PUC / Class 12</h1>
+    <p>Explore Science, Commerce, Arts &amp; Multi-Stream undergraduate programs with complete 12-point breakdowns: eligibility, exams, fees, colleges, salaries, and higher studies.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pill-tabs">
+      {% for st in ['All', 'Science', 'Commerce', 'Arts', 'Multi-Stream'] %}
+      <a href="{{ url_for('after_12th', stream=st) }}" class="pill-tab {% if active_stream == st %}active{% endif %}">{{ st }}</a>
+      {% endfor %}
+    </div>
+
+    {% if courses %}
+    <div class="grid-3">
+      {% for c in courses %}
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ c.image_path }}" alt="{{ c.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <span class="badge badge-blue">{{ c.stream }}</span>
+            <span class="badge badge-green">{{ c.category }}</span>
+          </div>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.description|truncate(130, False, '...') }}</p>
+          <div style="font-size:0.82rem; color:#475569; margin-bottom:0.9rem;">
+            <div><strong>Duration:</strong> {{ c.duration }}</div>
+            <div><strong>Exams:</strong> {{ c.entrance_exams }}</div>
+            <div><strong>Approx. Fees:</strong> {{ c.approx_fees|truncate(75, False, '...') }}</div>
+          </div>
+          <div class="card-footer">
+            <a href="{{ url_for('course_detail', slug=c.slug) }}" class="btn btn-sm btn-primary">View 12-Point Guide</a>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline {% if c.id in bookmarked_courses %}btn-saved{% endif %}"
+              data-bookmark-btn
+              data-item-type="course"
+              data-item-id="{{ c.id }}"
+            >{% if c.id in bookmarked_courses %}★ Saved{% else %}☆ Save{% endif %}</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="padding:2rem; text-align:center;">
+      <h3>No courses found for "{{ active_stream }}"</h3>
+      <p style="color:#64748B;">Browse all undergraduate pathways or explore Polytechnic Diploma &amp; ITI progressions.</p>
+      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <a href="{{ url_for('after_12th', stream='All') }}" class="btn btn-primary">View All After-12th Courses</a>
+        <a href="{{ url_for('diploma_iti') }}" class="btn btn-outline">Diploma &amp; ITI Guide</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

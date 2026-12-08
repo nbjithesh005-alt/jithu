@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}{{ stream.title }} — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+      {% for key, st in all_streams.items() %}
+      <a href="{{ url_for('puc_stream', stream_slug=key) }}" class="btn btn-sm {% if key == stream.slug %}btn-green{% else %}btn-outline{% endif %}">{{ st.short_name }}</a>
+      {% endfor %}
+    </div>
+    <h1>{{ stream.title }}</h1>
+    <p>{{ stream.tagline }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Overview + Photo -->
+    <div class="grid-2" style="align-items:center; margin-bottom:2.8rem;">
+      <div>
+        <span class="eyebrow">Stream Introduction</span>
+        <h2 class="section-title">What is {{ stream.short_name }} in PUC?</h2>
+        <p style="color:#334155; margin:0.8rem 0;">{{ stream.intro }}</p>
+        <p style="color:#334155; margin:0 0 1rem;"><strong>Official Eligibility:</strong> {{ stream.eligibility }}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          {% for sk in stream.skills_required %}
+          <span class="badge badge-green">✓ {{ sk }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="{{ stream.image }}" alt="{{ stream.title }}">
+      </div>
+    </div>
+
+    <!-- Subject Combinations Deep Dive -->
+    <span class="eyebrow">Subject Combinations &amp; Syllabus Breakdown</span>
+    <h2 class="section-title" style="margin-bottom:1.3rem;">All {{ stream.short_name }} Combinations Explained</h2>
+
+    {% for comb in stream.combinations %}
+    <div class="card" style="padding:1.5rem; margin-bottom:1.5rem;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:1rem;">
+        <div>
+          <span class="badge badge-blue">Combination Code: {{ comb.code }}</span>
+          <h3 class="card-title" style="font-size:1.3rem; margin:0.35rem 0 0;">{{ comb.code }} — {{ comb.full_form }}</h3>
+        </div>
+        <span class="badge badge-amber">Difficulty: {{ comb.difficulty }}</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        {% for sub in comb.subjects %}
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.9rem;">
+          <strong style="color:#0F3D75;">{{ sub.name }}</strong>
+          <p style="margin:0.3rem 0 0; font-size:0.86rem; color:#475569;">{{ sub.contains }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="grid-2" style="font-size:0.88rem; color:#334155;">
+        <div>
+          <p style="margin:0 0 0.45rem;"><strong>What Students Learn:</strong> {{ comb.what_you_learn }}</p>
+          <p style="margin:0 0 0.45rem;"><strong>Useful Skills Gained:</strong> {{ comb.skills_gained }}</p>
+          <p style="margin:0;"><strong>Who Should Choose It:</strong> {{ comb.who_should_choose }}</p>
+        </div>
+        <div>
+          <p style="margin:0 0 0.45rem;"><strong>Career Opportunities:</strong> {{ comb.careers }}</p>
+          <p style="margin:0;"><strong>Higher Education Options:</strong> {{ comb.higher_ed }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Pros & Cons + Misconceptions -->
+    <div class="grid-2" style="margin:2.5rem 0;">
+      <div class="card" style="padding:1.4rem; border-left:4px solid #059669;">
+        <h3 class="card-title" style="color:#047857;">Advantages of {{ stream.short_name }}</h3>
+        <ul style="padding-left:1.2rem; margin:0.5rem 0 0; font-size:0.9rem; color:#334155;">
+          {% for a in stream.advantages %}<li style="margin-bottom:0.45rem;">{{ a }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="card" style="padding:1.4rem; border-left:4px solid #D97706;">
+        <h3 class="card-title" style="color:#92400E;">Challenges &amp; Considerations</h3>
+        <ul style="padding-left:1.2rem; margin:0.5rem 0 0; font-size:0.9rem; color:#334155;">
+          {% for d in stream.disadvantages %}<li style="margin-bottom:0.45rem;">{{ d }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.5rem; margin-bottom:2.5rem;">
+      <span class="eyebrow">Myth vs Reality</span>
+      <h3 class="card-title" style="font-size:1.25rem;">Common Misconceptions About {{ stream.short_name }}</h3>
+      <div class="grid-2" style="margin-top:0.8rem;">
+        {% for m in stream.misconceptions %}
+        <div style="background:#EFF6FF; border-radius:10px; padding:1rem;">
+          <p style="margin:0 0 0.4rem; color:#991B1B; font-weight:700; font-size:0.9rem;">Myth: "{{ m.myth }}"</p>
+          <p style="margin:0; color:#065F46; font-size:0.88rem;"><strong>Reality:</strong> {{ m.reality }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Courses After 2nd PUC & Exams + Stream Comparison -->
+    <div class="grid-2" style="margin-bottom:2.5rem;">
+      <div class="card" style="padding:1.4rem;">
+        <h3 class="card-title">Courses Available After 2nd PUC {{ stream.short_name }}</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.6rem;">
+          {% for crs in stream.after_2nd_puc %}
+          <span class="badge badge-blue">{{ crs }}</span>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('after_12th', stream='Multi-Stream' if stream.slug == 'vocational' else stream.short_name.split()[0]) }}" class="btn btn-sm btn-primary" style="margin-top:1rem; align-self:flex-start;">Browse Degree Courses →</a>
+      </div>
+      <div class="card" style="padding:1.4rem;">
+        <h3 class="card-title">Key Entrance Examinations</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.6rem;">
+          {% for ex in stream.entrance_exams %}
+          <span class="badge badge-green">{{ ex }}</span>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('exams') }}" class="btn btn-sm btn-green" style="margin-top:1rem; align-self:flex-start;">Open Exam Directory →</a>
+      </div>
+    </div>
+
+    <!-- Built-in Stream & Course Comparison Bar -->
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div>
+          <span class="eyebrow">Compare Streams &amp; Courses</span>
+          <h3 class="card-title" style="font-size:1.2rem;">Quick Stream Comparison</h3>
+        </div>
+        <a href="{{ url_for('compare_courses') }}" class="btn btn-sm btn-primary">Open Full Course Comparison Tool →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Stream</th>
+              <th>Core Combinations</th>
+              <th>Primary Entrance Exams</th>
+              <th>Top Career Pathways</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Science</strong></td>
+              <td>PCMB, PCMC, PCMS, PCME</td>
+              <td>KCET, JEE, NEET, NATA, NDA, IAT</td>
+              <td>Engineering, Medical, Research, Agri, IT, Architecture</td>
+            </tr>
+            <tr>
+              <td><strong>Commerce</strong></td>
+              <td>CEBA, SEBA, HEBA, BEBA</td>
+              <td>CA Foundation, CSEET, CUET, IPMAT, CLAT</td>
+              <td>CA/CS/CMA, Finance, Banking, Management, Law</td>
+            </tr>
+            <tr>
+              <td><strong>Arts / Humanities</strong></td>
+              <td>HEPS, HEPG, Psychology</td>
+              <td>CLAT, CUET, NID/UCEED, NCET</td>
+              <td>Law, IAS/KAS Civil Services, Psychology, Media, Design</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="source-box">
+      <strong>Official Source:</strong> {{ stream.source }} | <strong>Last Verified:</strong> {{ stream.last_verified }}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:480px;">
+    <div class="card" style="padding:2rem;">
+      <span class="eyebrow">Student &amp; Mentor Portal</span>
+      <h1 style="margin:0 0 0.4rem; font-size:1.7rem; color:#0F3D75;">Sign In</h1>
+      <p style="margin:0 0 1.3rem; color:#64748B; font-size:0.9rem;">Access your saved courses, careers, mentor Q&amp;As, or Admin CMS.</p>
+
+      <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input id="login-email" type="email" name="email" class="form-control" required placeholder="student@ymp.edu.in">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Password</label>
+          <input id="login-pass" type="password" name="password" class="form-control" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <div class="source-box" style="margin-top:1.3rem; font-size:0.82rem;">
+        <strong>Demo Credentials (For Testing):</strong><br>
+        Student: <code>student@ymp.edu.in</code> / <code>Student@2026</code><br>
+        Admin: <code>admin@ymp.edu.in</code> / <code>Admin@2026</code>
+      </div>
+
+      <p style="margin:1.2rem 0 0; text-align:center; font-size:0.9rem;">
+        New student? <a href="{{ url_for('register') }}"><strong>Create a free account →</strong></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

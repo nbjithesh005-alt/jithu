@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Scholarships & Financial Guidance — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Financial Aid, Fee Waivers &amp; Education Loans</span>
+    <h1>Scholarships &amp; Financial Guidance</h1>
+    <p>State (Karnataka SSP, Vidyasiri, SNQ), National (NSP, AICTE Pragati/Saksham, INSPIRE, NMMS), Merit &amp; Need-Based schemes, and PM-Vidyalaxmi Education Loans.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Step-by-Step How to Apply -->
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem; background:linear-gradient(135deg, #EFF6FF, #ECFDF5);">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:0.8rem;">How Students Can Apply Without Mistakes</h2>
+      <div class="roadmap-flow" style="margin-top:0.5rem;">
+        <div class="roadmap-step">
+          <span class="roadmap-num">1</span>
+          <h4>Seed Bank With Aadhaar</h4>
+          <p>Ensure your bank account is Aadhaar-seeded (NPCI DBT mapped) before applying on SSP or NSP.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">2</span>
+          <h4>Update RD Certificates</h4>
+          <p>Keep valid Karnataka Income &amp; Caste certificates (with RD numbers) and previous marks cards ready.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">3</span>
+          <h4>Generate SSP ID / NSP OTR</h4>
+          <p>Create your SSP ID (ssp.karnataka.gov.in) and 14-digit NSP OTR (scholarships.gov.in) using face auth.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">4</span>
+          <h4>Apply &amp; Verify at College</h4>
+          <p>Submit before deadline and inform your college scholarship nodal officer for e-attestation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pill-tabs">
+      <a href="{{ url_for('scholarships', category='All') }}" class="pill-tab {% if active_category == 'All' %}active{% endif %}">All Schemes</a>
+      {% for cat in categories %}
+      <a href="{{ url_for('scholarships', category=cat) }}" class="pill-tab {% if active_category == cat %}active{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="grid-2">
+      {% for sc in scholarships %}
+      <article class="card" style="padding:1.4rem;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem;">
+          <div>
+            <span class="badge badge-green">{{ sc.category }}</span>
+            <h2 style="margin:0.4rem 0 0.2rem; font-size:1.18rem; color:#0F3D75;">{{ sc.title }}</h2>
+            <p style="margin:0; font-size:0.83rem; color:#64748B;">Provider: <strong>{{ sc.provider }}</strong></p>
+          </div>
+          <a href="{{ sc.official_website }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Official Portal ↗</a>
+        </div>
+        <div style="font-size:0.88rem; color:#334155; margin-top:0.85rem;">
+          <p style="margin:0 0 0.45rem;"><strong>Eligibility:</strong> {{ sc.eligibility }}</p>
+          <p style="margin:0 0 0.45rem; color:#047857;"><strong>Benefits:</strong> {{ sc.benefit_summary }}</p>
+          <p style="margin:0 0 0.45rem;"><strong>Required Documents:</strong> {{ sc.required_documents }}</p>
+          <p style="margin:0 0 0.45rem;"><strong>Application Steps:</strong> {{ sc.application_process }}</p>
+          <p style="margin:0;"><strong>Typical Application Window:</strong> {{ sc.typical_window }}</p>
+        </div>
+        <div style="margin-top:0.75rem; padding-top:0.6rem; border-top:1px solid #F1F5F9; font-size:0.78rem; color:#64748B;">
+          Last Verified: {{ sc.last_verified }} • Always verify current annual deadlines &amp; income ceilings on the official portal.
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

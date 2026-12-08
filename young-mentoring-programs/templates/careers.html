@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Career Explorer Directory — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">17+ Career Domains</span>
+    <h1>Career Explorer Directory</h1>
+    <p>Understand what each profession involves, required qualifications, skills, entrance exams, Indian salary ranges, future growth, and step-by-step entry routes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="GET" action="{{ url_for('careers') }}" class="filter-bar">
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="form-label" for="career-q">Search Careers or Skills</label>
+          <input id="career-q" name="q" value="{{ q }}" class="form-control" placeholder="e.g., Doctor, Python, Pilot, CA, Civil, Electrician">
+        </div>
+        <div>
+          <label class="form-label" for="career-cat">Category</label>
+          <select id="career-cat" name="category" class="form-control">
+            <option value="All" {% if active_category == 'All' %}selected{% endif %}>All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}" {% if active_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Filter Careers</button>
+          <a href="{{ url_for('careers') }}" class="btn btn-outline">Reset</a>
+        </div>
+      </div>
+    </form>
+
+    {% if not careers %}
+      <div class="card" style="padding:2rem; text-align:center;">
+        <h3>No matching careers found.</h3>
+        <p style="color:#64748B;">Try clearing filters or searching a broader term.</p>
+      </div>
+    {% else %}
+      <div class="grid-3">
+        {% for cr in careers %}
+        <article class="card">
+          <div class="card-img-wrap"><img src="{{ cr.image_path }}" alt="{{ cr.title }}" loading="lazy"></div>
+          <div class="card-body">
+            <span class="badge badge-green" style="align-self:flex-start;">{{ cr.category }}</span>
+            <h3 class="card-title">{{ cr.title }}</h3>
+            <p class="card-text">{{ cr.summary }}</p>
+            <p style="font-size:0.82rem; color:#475569; margin:0 0 0.9rem;"><strong>Courses:</strong> {{ cr.relevant_courses }}</p>
+            <div class="card-footer">
+              <a href="{{ url_for('career_detail', slug=cr.slug) }}" class="btn btn-sm btn-primary">Full Career Guide</a>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline {% if cr.id in bookmarked_careers %}btn-saved{% endif %}"
+                data-bookmark-btn
+                data-item-type="career"
+                data-item-id="{{ cr.id }}"
+              >{% if cr.id in bookmarked_careers %}★ Saved{% else %}☆ Save{% endif %}</button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

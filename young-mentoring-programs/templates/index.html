@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+{% block title %}Youth Mentoring Programs — Your Education. Your Choices. Your Future.{% endblock %}
+
+{% block content %}
+<!-- 1, 2, 3: Hero Section + Tagline + Prominent Search Bar -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">🎓 Karnataka &amp; All-India Official Career Guidance</div>
+      <h1>YOUTH MENTORING PROGRAMS</h1>
+      <p class="hero-tagline">Your Education. Your Choices. Your Future.</p>
+      <p class="hero-lead">
+        Discover every verified pathway from <strong>10th (SSLC)</strong> to <strong>PUC, Polytechnic Diploma, ITI, Undergraduate Degrees, Entrance Exams, Scholarships, and Careers</strong> — so no student ever misses an opportunity simply because they did not know it existed.
+      </p>
+
+      <div class="search-box-wrap">
+        <form action="{{ url_for('search') }}" method="GET" class="search-box" role="search">
+          <input
+            type="text"
+            name="q"
+            data-live-search
+            autocomplete="off"
+            placeholder="What do you want to study? (e.g., PCMB, Diploma CSE, KCET, MBBS, Law, SSP)"
+            aria-label="What do you want to study?"
+          >
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div class="search-suggestions" aria-live="polite"></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <a href="{{ url_for('career_finder') }}" class="btn btn-green">Launch Career Finder →</a>
+        <a href="{{ url_for('after_10th') }}" class="btn btn-outline">Explore After 10th</a>
+        <a href="{{ url_for('compare_courses') }}" class="btn btn-outline">Compare Courses</a>
+      </div>
+
+      <div class="hero-stat-strip">
+        <div class="stat-pill"><strong>{{ stats.courses }}+</strong><span>Detailed Courses</span></div>
+        <div class="stat-pill"><strong>{{ stats.careers }}</strong><span>Career Guides</span></div>
+        <div class="stat-pill"><strong>{{ stats.exams }}</strong><span>Entrance Exams</span></div>
+        <div class="stat-pill"><strong>{{ stats.colleges }}</strong><span>Verified Colleges</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='images/hero-students.jpg') }}" alt="Indian students exploring educational and career pathways with a mentor on a sunny campus">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: Explore After 10th -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Step 1 • After SSLC / Class 10</span>
+        <h2 class="section-title">Explore After 10th</h2>
+        <p class="section-subtitle">Every official option after Class 10 in Karnataka &amp; India — Academic PUC, Hands-on Polytechnic Diploma, Rapid ITI Trades, NIOS &amp; Skill Programs.</p>
+      </div>
+      <a href="{{ url_for('after_10th') }}" class="btn btn-outline">View Complete After-10th Guide →</a>
+    </div>
+
+    <div class="grid-4">
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ url_for('static', filename='images/puc-science.jpg') }}" alt="Karnataka PUC Science students performing lab experiments" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-blue">2 Years • Academic</span>
+          <h3 class="card-title">PUC / 11th &amp; 12th</h3>
+          <p class="card-text">Science (PCMB/PCMC/PCMS), Commerce (CEBA/SEBA/HEBA), Arts (HEPS/HEPG) &amp; Vocational PUC under Karnataka PUE.</p>
+          <div class="card-footer">
+            <a href="{{ url_for('after_10th') }}#puc-section" class="btn btn-sm btn-primary">Explore PUC</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ url_for('static', filename='images/diploma-polytechnic.jpg') }}" alt="Polytechnic diploma students inspecting CNC machinery" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-green">3 Years • Technical</span>
+          <h3 class="card-title">Polytechnic Diploma</h3>
+          <p class="card-text">10+ practical engineering branches (CSE, Civil, Mech, ECE, EEE, Mechatronics) with 2nd-year B.E. lateral entry via DCET.</p>
+          <div class="card-footer">
+            <a href="{{ url_for('after_10th') }}#diploma-section" class="btn btn-sm btn-green">Explore Diploma</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ url_for('static', filename='images/iti-workshop.svg') }}" alt="ITI vocational workshop electrical and mechanical training illustration" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-amber">1–2 Years • Trade</span>
+          <h3 class="card-title">ITI (NCVT / DGT)</h3>
+          <p class="card-text">Job-ready trades: Electrician, Fitter, Welder, COPA, Electronics &amp; EV Mechanic with NAPS apprenticeships.</p>
+          <div class="card-footer">
+            <a href="{{ url_for('after_10th') }}#iti-section" class="btn btn-sm btn-outline">Explore ITI</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ url_for('static', filename='images/course-cs.svg') }}" alt="NIOS Open Schooling and Skill India programs illustration" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-slate">Flexible &amp; Open</span>
+          <h3 class="card-title">NIOS, Skill India &amp; Certificates</h3>
+          <p class="card-text">NIOS Senior Secondary, Karnataka Open Schooling, PMKVY / KGTTI, NAPS Apprenticeships, and NIELIT certificates.</p>
+          <div class="card-footer">
+            <a href="{{ url_for('after_10th') }}#other-section" class="btn btn-sm btn-outline">See Pathways</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5: Explore PUC Streams -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Karnataka PUE Explorer</span>
+        <h2 class="section-title">Explore PUC Streams in Depth</h2>
+        <p class="section-subtitle">Understand full forms, subject-by-subject syllabus, advantages, misconceptions, and courses unlocked by each stream.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      {% for key in ['science', 'commerce', 'arts'] %}
+      {% set s = puc_streams[key] %}
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ s.image }}" alt="{{ s.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-blue">{{ s.combinations|length }} Combinations</span>
+          <h3 class="card-title">{{ s.title }}</h3>
+          <p class="card-text">{{ s.tagline }}</p>
+          <p style="font-size:0.83rem; color:#475569; margin:0 0 1rem;">
+            <strong>Popular:</strong>
+            {% for comb in s.combinations %}{{ comb.code }}{% if not loop.last %}, {% endif %}{% endfor %}
+          </p>
+          <div class="card-footer">
+            <a href="{{ url_for('puc_stream', stream_slug=key) }}" class="btn btn-sm btn-primary">Explore {{ s.short_name }} →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6: Explore Diploma and ITI -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">Practical &amp; Fast-Track Technical Education</span>
+        <h2 class="section-title">Explore Diploma &amp; ITI Progression</h2>
+        <p class="section-subtitle" style="margin-bottom:1.2rem;">
+          Polytechnic and ITI are not dead ends — they are high-ROI launchpads into engineering degrees (via DCET), PSU/Railway jobs, NAPS apprenticeships, and technical entrepreneurship.
+        </p>
+        <div class="roadmap-flow" style="grid-template-columns:1fr 1fr; margin-bottom:1.3rem;">
+          <div class="roadmap-step">
+            <span class="roadmap-num">A</span>
+            <h4>10th → Diploma → DCET → B.E.</h4>
+            <p>3-Yr Diploma + 3-Yr Lateral B.E. Save PUC exam stress &amp; gain early lab mastery.</p>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-num">B</span>
+            <h4>10th → ITI → NAPS / Diploma</h4>
+            <p>1–2 Yr ITI + paid Apprenticeship + 2nd-Year Diploma Lateral Entry or KSEAB 12th equivalency.</p>
+          </div>
+        </div>
+        <a href="{{ url_for('diploma_iti') }}" class="btn btn-green">View Diploma &amp; ITI Progression Guide →</a>
+      </div>
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='images/diploma-polytechnic.jpg') }}" alt="Diploma and ITI technical hands-on machine workshop" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7: What to do after 12th? -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">After 2nd PUC / Class 12</span>
+        <h2 class="section-title">What to do after 12th?</h2>
+        <p class="section-subtitle">Complete 12-point guides for Science, Commerce, Arts &amp; Multi-Stream degrees — including eligibility, fees, salary ranges, and official sources.</p>
+      </div>
+      <a href="{{ url_for('after_12th') }}" class="btn btn-primary">Browse All {{ stats.courses }} Courses →</a>
+    </div>
+
+    <div class="grid-3">
+      {% for c in featured_courses %}
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ c.image_path }}" alt="{{ c.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <span class="badge badge-blue">{{ c.stream }}</span>
+            <span class="badge badge-green">{{ c.duration.split('|')[0] }}</span>
+          </div>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.description|truncate(125, False, '...') }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('course_detail', slug=c.slug) }}" class="btn btn-sm btn-primary">Full 12-Point Guide</a>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline {% if c.id in bookmarked_courses %}btn-saved{% endif %}"
+              data-bookmark-btn
+              data-item-type="course"
+              data-item-id="{{ c.id }}"
+            >{% if c.id in bookmarked_courses %}★ Saved{% else %}☆ Save for Later{% endif %}</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 8: Explore Careers -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">17+ Professional Domains</span>
+        <h2 class="section-title">Explore Careers</h2>
+        <p class="section-subtitle">Explore day-to-day responsibilities, required qualifications, skills, entrance exams, indicative Indian salaries, and entry roadmaps.</p>
+      </div>
+      <a href="{{ url_for('careers') }}" class="btn btn-outline">Open Career Directory ({{ stats.careers }}) →</a>
+    </div>
+
+    <div class="grid-4">
+      {% for cr in featured_careers %}
+      <article class="card">
+        <div class="card-img-wrap"><img src="{{ cr.image_path }}" alt="{{ cr.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-green">{{ cr.category }}</span>
+          <h3 class="card-title">{{ cr.title }}</h3>
+          <p class="card-text">{{ cr.summary|truncate(100, False, '...') }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('career_detail', slug=cr.slug) }}" class="btn btn-sm btn-outline">Career Guide →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 9: Popular Entrance Examinations -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">State &amp; National Gateways</span>
+        <h2 class="section-title">Popular Entrance Examinations</h2>
+        <p class="section-subtitle">Official eligibility, exam patterns, marking schemes, application portals, and preparation advice.</p>
+      </div>
+      <a href="{{ url_for('exams') }}" class="btn btn-primary">All {{ stats.exams }} Entrance Exams →</a>
+    </div>
+
+    <div class="grid-4">
+      {% for ex in popular_exams %}
+      <article class="card">
+        <div class="card-body">
+          <span class="badge badge-blue">{{ ex.level.split('—')[0] }}</span>
+          <h3 class="card-title">{{ ex.short_name }}</h3>
+          <p class="card-text" style="font-size:0.84rem;"><strong>{{ ex.conducting_body }}</strong><br>{{ ex.purpose|truncate(105, False, '...') }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('exams') }}#{{ ex.slug }}" class="btn btn-sm btn-outline">Exam Pattern →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10 & 11: College Finder + Scholarships -->
+<section class="section">
+  <div class="container grid-2">
+    <div class="card" style="padding:1.6rem;">
+      <span class="eyebrow">Verified Institutions</span>
+      <h2 class="section-title" style="font-size:1.55rem;">College Finder</h2>
+      <p class="card-text" style="flex:none; margin-top:0.5rem;">
+        Filter verified Government, Private, University, Polytechnic, ITI, Medical, and Engineering institutions across Karnataka &amp; India by district, course, type, and budget.
+      </p>
+      <ul style="padding-left:1.1rem; margin:0 0 1.2rem; color:#334155; font-size:0.9rem;">
+        {% for col in sample_colleges[:5] %}
+        <li style="margin-bottom:0.35rem;"><strong>{{ col.name }}</strong> — {{ col.district }} ({{ col.institution_type }})</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('colleges') }}" class="btn btn-primary">Search {{ stats.colleges }} Verified Colleges →</a>
+    </div>
+
+    <div class="card" style="padding:1.6rem; border-color:#A7F3D0;">
+      <span class="eyebrow">Financial Support</span>
+      <h2 class="section-title" style="font-size:1.55rem;">Scholarships &amp; Education Loans</h2>
+      <p class="card-text" style="flex:none; margin-top:0.5rem;">
+        Never let finances stop your education. Explore Karnataka SSP, Vidyasiri, KCET SNQ Fee Waiver, NSP Central Schemes, AICTE Pragati, and Vidya Lakshmi loans.
+      </p>
+      <ul style="padding-left:1.1rem; margin:0 0 1.2rem; color:#334155; font-size:0.9rem;">
+        {% for sc in top_scholarships %}
+        <li style="margin-bottom:0.35rem;"><strong>{{ sc.title }}</strong> ({{ sc.category }})</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('scholarships') }}" class="btn btn-green">View {{ stats.scholarships }} Scholarships &amp; How to Apply →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12: Career Finder & Interactive Roadmaps -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="card" style="background:linear-gradient(125deg, #0A2342, #1D4ED8 65%, #047857); color:#FFFFFF; padding:2.2rem;">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,0.18); color:#6EE7B7;">Interactive Guidance Tools</span>
+          <h2 style="margin:0.6rem 0; font-size:1.9rem; color:#FFFFFF;">Not sure which stream or course fits you?</h2>
+          <p style="color:#DBEAFE; margin:0 0 1.3rem;">
+            Use our <strong>Interactive Career Finder</strong>, compare courses side-by-side, inspect step-by-step <strong>Visual Career Roadmaps</strong>, or submit your personal question directly to a mentor.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.7rem;">
+            <a href="{{ url_for('career_finder') }}" class="btn btn-green">Start Career Finder</a>
+            <a href="{{ url_for('compare_courses') }}" class="btn btn-outline">Compare Courses</a>
+            <a href="{{ url_for('roadmaps') }}" class="btn btn-outline">Visual Roadmaps</a>
+            <a href="{{ url_for('ask_mentor') }}" class="btn btn-outline">Ask a Mentor</a>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:16px; padding:1.25rem;">
+          <h3 style="margin:0 0 0.7rem; font-size:1.05rem; color:#6EE7B7;">Popular Visual Roadmaps</h3>
+          {% for rm in roadmaps %}
+          <div style="padding:0.65rem 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:0.9rem;">
+            <strong>{{ rm.title }}</strong><br>
+            <span style="color:#CBD5E1; font-size:0.8rem;">{{ rm.steps|length }} clear milestones from 10th to Career</span>
+          </div>
+          {% endfor %}
+          <a href="{{ url_for('roadmaps') }}" style="display:inline-block; margin-top:0.8rem; color:#FFFFFF; font-weight:700;">Explore all 6 roadmaps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13: Frequently Asked Questions -->
+<section class="section">
+  <div class="container" style="max-width:920px;">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Student &amp; Parent Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <a href="{{ url_for('faq') }}" class="btn btn-sm btn-outline">All FAQs</a>
+    </div>
+    {% for item in faqs %}
+    <details class="faq-item" {% if loop.first %}open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">{{ item.a }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 14 & 15: About Us + Contact Us -->
+<section class="section section-alt">
+  <div class="container grid-2">
+    <div class="card" style="padding:1.6rem;">
+      <span class="eyebrow">About Youth Mentoring Programs</span>
+      <h2 class="section-title" style="font-size:1.5rem;">Built on Official Sources &amp; Clarity</h2>
+      <p class="card-text" style="flex:none; margin-top:0.6rem;">
+        {% if about_block %}{{ about_block.body }}{% else %}Youth Mentoring Programs is dedicated to helping students across Karnataka and India understand every authentic educational pathway after 10th, PUC, Diploma, ITI, and Graduation.{% endif %}
+      </p>
+      <div class="source-box" style="margin-bottom:1rem;">
+        <strong>Official Data Charter:</strong> We reference Karnataka PUE, DTE Karnataka, KEA, AICTE, UGC, DGT/NCVT, NIOS, NTA, NMC, BCI, SSP &amp; NSP, with clear last-verified dates and zero exaggerated guarantees.
+      </div>
+      <a href="{{ url_for('about') }}" class="btn btn-outline">Read About Us &amp; Sources →</a>
+    </div>
+
+    <div class="card" style="padding:1.6rem;">
+      <span class="eyebrow">Contact &amp; Mentorship</span>
+      <h2 class="section-title" style="font-size:1.5rem;">Have a Specific Doubt? Contact Us</h2>
+      <form action="{{ url_for('contact') }}" method="POST" style="margin-top:0.6rem;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="home-name">Your Name</label>
+            <input id="home-name" name="name" class="form-control" required placeholder="e.g., Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-email">Email Address</label>
+            <input id="home-email" type="email" name="email" class="form-control" required placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="home-msg">Your Question or Feedback</label>
+          <textarea id="home-msg" name="message" rows="3" class="form-control" required placeholder="Ask about streams, colleges, scholarships, or career paths..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <a href="{{ url_for('ask_mentor') }}" class="btn btn-outline" style="margin-left:0.4rem;">Ask a Mentor Page</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

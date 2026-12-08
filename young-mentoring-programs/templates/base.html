@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Youth Mentoring Programs — Your Education. Your Choices. Your Future.{% endblock %}</title>
+  <meta name="description" content="Comprehensive Indian & Karnataka educational and career guidance platform covering After 10th, PUC, Diploma, ITI, After 12th, Exams, Colleges, Scholarships, and Careers.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  {% if site_notice %}
+  <div class="top-notice">
+    <strong>Verified Guidance:</strong> {{ site_notice.body }}
+  </div>
+  {% endif %}
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-mark">YMP</span>
+        <span>
+          Youth Mentoring Programs
+          <span class="brand-sub">Your Education. Your Choices. Your Future.</span>
+        </span>
+      </a>
+
+      <button id="mobile-menu-toggle" class="mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">☰ Menu</button>
+
+      <ul id="primary-nav-links" class="nav-links">
+        <li class="nav-item-dd">
+          <a href="{{ url_for('after_10th') }}" class="nav-link">After 10th ▾</a>
+          <div class="dropdown-menu">
+            <a href="{{ url_for('after_10th') }}">All After-10th Pathways</a>
+            <a href="{{ url_for('puc_stream', stream_slug='science') }}">PUC Science (PCMB/PCMC/PCMS)</a>
+            <a href="{{ url_for('puc_stream', stream_slug='commerce') }}">PUC Commerce (CEBA/SEBA/HEBA)</a>
+            <a href="{{ url_for('puc_stream', stream_slug='arts') }}">PUC Arts / Humanities (HEPS/HEPG)</a>
+            <a href="{{ url_for('puc_stream', stream_slug='vocational') }}">Vocational PUC &amp; NSQF</a>
+            <a href="{{ url_for('diploma_iti') }}">After Diploma &amp; ITI Progression</a>
+          </div>
+        </li>
+        <li class="nav-item-dd">
+          <a href="{{ url_for('after_12th') }}" class="nav-link">After 12th / PG ▾</a>
+          <div class="dropdown-menu">
+            <a href="{{ url_for('after_12th') }}">All Courses After 2nd PUC</a>
+            <a href="{{ url_for('after_12th', stream='Science') }}">Science Degrees (Engg, Medical, BSc)</a>
+            <a href="{{ url_for('after_12th', stream='Commerce') }}">Commerce &amp; CA/CS/CMA</a>
+            <a href="{{ url_for('after_12th', stream='Arts') }}">Arts, Law, Design &amp; Social Work</a>
+            <a href="{{ url_for('after_12th', stream='Multi-Stream') }}">Multi-Stream Courses</a>
+            <a href="{{ url_for('after_graduation') }}">After Graduation &amp; Postgraduation</a>
+          </div>
+        </li>
+        <li><a href="{{ url_for('careers') }}" class="nav-link">Careers</a></li>
+        <li><a href="{{ url_for('exams') }}" class="nav-link">Exams</a></li>
+        <li><a href="{{ url_for('colleges') }}" class="nav-link">Colleges</a></li>
+        <li><a href="{{ url_for('scholarships') }}" class="nav-link">Scholarships</a></li>
+        <li class="nav-item-dd">
+          <a href="{{ url_for('career_finder') }}" class="nav-link">Tools ▾</a>
+          <div class="dropdown-menu">
+            <a href="{{ url_for('career_finder') }}">Interactive Career Finder</a>
+            <a href="{{ url_for('compare_courses') }}">Course Comparison Tool</a>
+            <a href="{{ url_for('roadmaps') }}">Visual Career Roadmaps</a>
+            <a href="{{ url_for('ask_mentor') }}">Ask a Mentor</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        {% if user %}
+          {% if user.role == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-green">Admin Panel</a>
+          {% endif %}
+          <a href="{{ url_for('student_dashboard') }}" class="btn btn-sm btn-outline">Dashboard</a>
+          <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline hide-sm">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline">Sign In</a>
+          <a href="{{ url_for('register') }}" class="btn btn-sm btn-primary hide-sm">Join Free</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-stack">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Youth Mentoring Programs</h4>
+          <p style="font-size:0.9rem; margin:0 0 0.8rem;">
+            <strong>"Your Education. Your Choices. Your Future."</strong><br>
+            No student should miss an educational or career opportunity simply because they did not know that it existed.
+          </p>
+          <p style="font-size:0.8rem; color:#94A3B8;">
+            Official Reference Authorities: Karnataka PUE, DTE Karnataka, KEA, AICTE, UGC, DGT/NCVT, NIOS, NTA, NMC, BCI, ICAI, SSP &amp; NSP.
+          </p>
+        </div>
+        <div>
+          <h4>Education Pathways</h4>
+          <ul>
+            <li><a href="{{ url_for('after_10th') }}">After 10th / SSLC Guide</a></li>
+            <li><a href="{{ url_for('puc_stream', stream_slug='science') }}">PUC Science Explorer</a></li>
+            <li><a href="{{ url_for('puc_stream', stream_slug='commerce') }}">PUC Commerce Explorer</a></li>
+            <li><a href="{{ url_for('puc_stream', stream_slug='arts') }}">PUC Arts Explorer</a></li>
+            <li><a href="{{ url_for('diploma_iti') }}">After Diploma &amp; ITI</a></li>
+            <li><a href="{{ url_for('after_12th') }}">After 2nd PUC Courses</a></li>
+            <li><a href="{{ url_for('after_graduation') }}">After Graduation &amp; PhD</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Directories &amp; Tools</h4>
+          <ul>
+            <li><a href="{{ url_for('careers') }}">Career Explorer (17+ Domains)</a></li>
+            <li><a href="{{ url_for('exams') }}">Entrance Exam Directory</a></li>
+            <li><a href="{{ url_for('colleges') }}">College Finder</a></li>
+            <li><a href="{{ url_for('scholarships') }}">Scholarships &amp; Loans</a></li>
+            <li><a href="{{ url_for('career_finder') }}">Interactive Career Finder</a></li>
+            <li><a href="{{ url_for('compare_courses') }}">Course Comparison</a></li>
+            <li><a href="{{ url_for('roadmaps') }}">Career Roadmaps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Trust</h4>
+          <ul>
+            <li><a href="{{ url_for('ask_mentor') }}">Ask a Mentor</a></li>
+            <li><a href="{{ url_for('faq') }}">Frequently Asked Questions</a></li>
+            <li><a href="{{ url_for('about') }}">About Us &amp; Sources</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+            <li><a href="{{ url_for('login') }}">Student / Admin Login</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Youth Mentoring Programs. Built for students in Karnataka &amp; across India.</div>
+        <div>
+          <strong>Disclaimer:</strong> Fees, salary ranges, and cutoffs are indicative approximations and subject to institutional/government updates. We never guarantee admission, employment, or salary. Always verify final dates on official portals.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

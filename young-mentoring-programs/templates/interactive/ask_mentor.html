@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Ask a Mentor — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Personal Educational Guidance</span>
+    <h1>Ask a Mentor</h1>
+    <p>Confused between streams, diploma vs PUC, KCET/NEET rules, or scholarships? Submit your question and read answered guidance from our mentoring team.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2" style="align-items:start;">
+    <div class="card" style="padding:1.6rem;">
+      <h2 class="section-title" style="font-size:1.4rem; margin-bottom:1rem;">Submit Your Question</h2>
+      <form method="POST" action="{{ url_for('ask_mentor') }}">
+        <div class="form-group">
+          <label class="form-label" for="am-name">Your Full Name</label>
+          <input id="am-name" name="student_name" class="form-control" required value="{{ user.full_name if user else '' }}" placeholder="e.g., Ananya Rao">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="am-email">Email Address</label>
+          <input id="am-email" type="email" name="email" class="form-control" required value="{{ user.email if user else '' }}" placeholder="you@example.com">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="am-stage">Current Stage</label>
+            <select id="am-stage" name="education_stage" class="form-control">
+              <option>10th / SSLC</option>
+              <option>1st / 2nd PUC Science</option>
+              <option>1st / 2nd PUC Commerce</option>
+              <option>1st / 2nd PUC Arts</option>
+              <option>Polytechnic Diploma</option>
+              <option>ITI Student</option>
+              <option>Graduate / Postgraduate</option>
+              <option>Parent / Guardian</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="am-topic">Topic</label>
+            <select id="am-topic" name="topic" class="form-control">
+              <option>Stream Selection After 10th</option>
+              <option>PUC vs Diploma vs ITI</option>
+              <option>Courses After 2nd PUC</option>
+              <option>Entrance Exams (KCET/NEET/JEE/CLAT)</option>
+              <option>Scholarships &amp; Education Loans</option>
+              <option>Higher Studies / Jobs After Graduation</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="am-q">Your Detailed Question</label>
+          <textarea id="am-q" name="question" rows="4" class="form-control" required placeholder="Share your subjects, interests, or confusion clearly..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send to Mentor Team</button>
+      </form>
+    </div>
+
+    <div>
+      <h2 class="section-title" style="font-size:1.4rem; margin-bottom:1rem;">Recently Answered Student Questions</h2>
+      {% for qa in answered_qas %}
+      <div class="card" style="padding:1.3rem; margin-bottom:1rem;">
+        <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem;">
+          <span class="badge badge-blue">{{ qa.education_stage }}</span>
+          <span class="badge badge-green">Answered</span>
+        </div>
+        <h3 class="card-title" style="font-size:1rem;">{{ qa.topic }} — {{ qa.student_name }}</h3>
+        <p style="font-size:0.88rem; color:#334155; margin:0 0 0.7rem;"><strong>Q:</strong> {{ qa.question }}</p>
+        <div class="source-box" style="font-size:0.86rem;">
+          <strong>Mentor Reply:</strong> {{ qa.mentor_reply }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

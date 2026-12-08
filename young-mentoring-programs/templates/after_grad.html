@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}After Graduation & Postgraduation — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Postgraduate, Research, Competitive &amp; Global Paths</span>
+    <h1>What Next After Graduation &amp; Postgraduation?</h1>
+    <p>Master's degrees (M.Tech, MBA, M.Sc., MA, M.Com, MCA, LLM), Professional charters, Ph.D. research fellowships, UPSC/KPSC Civil Services, International degrees, and Industry certifications.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-3" style="margin-bottom:2.8rem;">
+      {% for p in paths %}
+      <div class="card" style="padding:1.35rem;">
+        <span class="badge badge-blue" style="align-self:flex-start;">{{ p.duration }}</span>
+        <h3 class="card-title">{{ p.title }}</h3>
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 0.45rem;"><strong>Eligibility:</strong> {{ p.eligibility }}</p>
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 0.45rem;"><strong>Admission / Exams:</strong> {{ p.admission }}</p>
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 0.45rem;"><strong>Approx. Costs:</strong> {{ p.fees }}</p>
+        <p style="font-size:0.86rem; color:#047857; margin:0;"><strong>Career Opportunities:</strong> {{ p.careers }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if pg_courses %}
+    <h2 class="section-title" style="margin-bottom:1.1rem;">Detailed Postgraduate Course Guides</h2>
+    <div class="grid-2" style="margin-bottom:2.5rem;">
+      {% for c in pg_courses %}
+      <div class="card">
+        <div class="card-img-wrap"><img src="{{ c.image_path }}" alt="{{ c.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-green">{{ c.duration }}</span>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.description }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('course_detail', slug=c.slug) }}" class="btn btn-sm btn-primary">View 12-Point PG Guide →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if pg_exams %}
+    <h2 class="section-title" style="margin-bottom:1.1rem;">Major Postgraduate &amp; Competitive Exams</h2>
+    <div class="grid-3">
+      {% for ex in pg_exams %}
+      <div class="card" style="padding:1.25rem;">
+        <span class="badge badge-blue" style="align-self:flex-start;">{{ ex.short_name }}</span>
+        <h3 class="card-title">{{ ex.name }}</h3>
+        <p class="card-text" style="font-size:0.86rem;">{{ ex.purpose }}</p>
+        <a href="{{ url_for('exams') }}#{{ ex.slug }}" class="btn btn-sm btn-outline">Full Exam Details →</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="source-box" style="margin-top:2rem;">
+      <strong>Official Sources:</strong> UGC (ugc.gov.in), AICTE (aicte-india.org), KEA PGCET (cetonline.karnataka.gov.in/kea), UPSC (upsc.gov.in), GATE &amp; CAT Official Portals. <strong>Last Verified:</strong> December 2026.
+    </div>
+  </div>
+</section>
+{% endblock %}

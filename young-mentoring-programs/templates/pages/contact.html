@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Reach Our Team</span>
+    <h1>Contact Youth Mentoring Programs</h1>
+    <p>Questions from students, parents, teachers, or institutions? Send us a message and our mentoring team will respond.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2" style="align-items:start;">
+    <div class="card" style="padding:1.6rem;">
+      <h2 class="section-title" style="font-size:1.4rem; margin-bottom:1rem;">Send an Enquiry</h2>
+      <form method="POST" action="{{ url_for('contact') }}">
+        <div class="form-group">
+          <label class="form-label" for="c-name">Full Name</label>
+          <input id="c-name" name="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-email">Email Address</label>
+          <input id="c-email" type="email" name="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-subj">Subject</label>
+          <input id="c-subj" name="subject" class="form-control" value="Educational Guidance Enquiry">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="4" class="form-control" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+      </form>
+    </div>
+    <div class="card" style="padding:1.6rem;">
+      <h2 class="section-title" style="font-size:1.4rem; margin-bottom:0.8rem;">Guidance Desk</h2>
+      <p style="color:#334155; font-size:0.92rem;"><strong>Focus Region:</strong> Karnataka (Bengaluru, Mysuru, Mangaluru, Hubballi-Dharwad, Belagavi, Kalaburagi, Shivamogga, Tumakuru &amp; all 31 districts) and All-India National Portals.</p>
+      <p style="color:#334155; font-size:0.92rem;"><strong>Direct Mentor Questions:</strong> Use <a href="{{ url_for('ask_mentor') }}">Ask a Mentor</a> to receive tracked replies on your Student Dashboard.</p>
+      <div class="disclaimer-box">
+        <strong>Notice:</strong> Youth Mentoring Programs is an independent educational guidance initiative. We do not charge capitation fees, sell admission seats, or guarantee jobs.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Verified College Finder — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Verified Institution Directory</span>
+    <h1>College Finder (Karnataka &amp; National Institutes)</h1>
+    <p>Filter real, verified Government, Private, University, Polytechnic, ITI, Medical, Engineering, and Commerce/Arts institutions by state, district, course, type, and budget.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="GET" action="{{ url_for('colleges') }}" class="filter-bar">
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="form-label" for="col-course">Course or College Name</label>
+          <input id="col-course" name="course" value="{{ filters.course }}" class="form-control" placeholder="e.g., MBBS, CSE, Diploma, Law, UVCE">
+        </div>
+        <div>
+          <label class="form-label" for="col-state">State</label>
+          <select id="col-state" name="state" class="form-control">
+            <option value="All" {% if filters.state == 'All' %}selected{% endif %}>All States</option>
+            {% for st in states %}<option value="{{ st }}" {% if filters.state == st %}selected{% endif %}>{{ st }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="col-dist">District / City</label>
+          <select id="col-dist" name="district" class="form-control">
+            <option value="All" {% if filters.district == 'All' %}selected{% endif %}>All Districts</option>
+            {% for d in districts %}<option value="{{ d }}" {% if filters.district == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="col-type">Institution Type</label>
+          <select id="col-type" name="type" class="form-control">
+            <option value="All" {% if filters.type == 'All' %}selected{% endif %}>All Types</option>
+            {% for t in types %}<option value="{{ t }}" {% if filters.type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="col-budget">Annual Fee Budget</label>
+          <select id="col-budget" name="budget" class="form-control">
+            <option value="All" {% if filters.budget == 'All' %}selected{% endif %}>Any Budget</option>
+            <option value="Low" {% if filters.budget == 'Low' %}selected{% endif %}>Low (Govt / Subsidized ≤ ₹60k)</option>
+            <option value="Moderate" {% if filters.budget == 'Moderate' %}selected{% endif %}>Moderate (₹60k – ₹2.8L)</option>
+            <option value="High" {% if filters.budget == 'High' %}selected{% endif %}>High (Deemed / Specialized &gt; ₹3L)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Search Colleges</button>
+          <a href="{{ url_for('colleges') }}" class="btn btn-outline">Reset</a>
+        </div>
+      </div>
+    </form>
+
+    <p style="font-size:0.9rem; color:#475569; margin-bottom:1.2rem;">Showing <strong>{{ colleges|length }}</strong> verified institutions.</p>
+
+    {% if not colleges %}
+      <div class="card" style="padding:2rem; text-align:center;">
+        <h3>No institutions matched those exact filters.</h3>
+        <p style="color:#64748B;">Try widening your budget band or resetting district filters.</p>
+      </div>
+    {% else %}
+      <div class="grid-2">
+        {% for col in colleges %}
+        <article class="card" style="padding:1.4rem;">
+          <div style="display:flex; justify-content:space-between; gap:0.6rem; align-items:flex-start;">
+            <div>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+                <span class="badge badge-blue">{{ col.institution_type }}</span>
+                <span class="badge badge-green">{{ col.district }}, {{ col.state }}</span>
+                <span class="badge badge-slate">Budget: {{ col.budget_band }}</span>
+              </div>
+              <h2 style="margin:0; font-size:1.18rem; color:#0F3D75;">{{ col.name }}</h2>
+            </div>
+            <a href="{{ col.official_website }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Website ↗</a>
+          </div>
+          <div style="font-size:0.87rem; color:#334155; margin-top:0.8rem;">
+            <p style="margin:0 0 0.4rem;"><strong>Courses Offered:</strong> {{ col.courses_offered }}</p>
+            <p style="margin:0 0 0.4rem;"><strong>Eligibility:</strong> {{ col.eligibility }}</p>
+            <p style="margin:0 0 0.4rem;"><strong>Admission Procedure:</strong> {{ col.admission_procedure }}</p>
+            <p style="margin:0 0 0.4rem;"><strong>Approximate Fees:</strong> {{ col.approx_fees }}</p>
+            <p style="margin:0 0 0.4rem;"><strong>Accreditation:</strong> {{ col.accreditation }}</p>
+            <p style="margin:0;"><strong>Facilities:</strong> {{ col.facilities }}</p>
+          </div>
+          <div style="margin-top:0.8rem; padding-top:0.6rem; border-top:1px solid #F1F5F9; font-size:0.78rem; color:#64748B;">
+            Last Verified: {{ col.last_verified }} • Verify annual seat matrix via KEA / DTE / Institution portal.
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

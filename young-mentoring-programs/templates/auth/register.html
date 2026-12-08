@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Student Registration — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:520px;">
+    <div class="card" style="padding:2rem;">
+      <span class="eyebrow">Free Student Account</span>
+      <h1 style="margin:0 0 0.4rem; font-size:1.7rem; color:#0F3D75;">Create Your Account</h1>
+      <p style="margin:0 0 1.3rem; color:#64748B; font-size:0.9rem;">Bookmark courses and careers, track mentor answers, and plan your educational roadmap.</p>
+
+      <form method="POST" action="{{ url_for('register') }}">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input id="reg-name" name="full_name" class="form-control" required placeholder="e.g., Kavya Shetty">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" name="email" class="form-control" required placeholder="kavya@example.com">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="reg-stage">Current Education Stage</label>
+            <select id="reg-stage" name="current_stage" class="form-control">
+              <option>10th / SSLC</option>
+              <option>1st PUC / Class 11</option>
+              <option>2nd PUC / Class 12</option>
+              <option>Polytechnic Diploma</option>
+              <option>ITI Trainee</option>
+              <option>Undergraduate Student</option>
+              <option>Graduate / Job Seeker</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-dist">District / City</label>
+            <input id="reg-dist" name="district" class="form-control" value="Bengaluru Urban">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-pass">Password (min 6 characters)</label>
+          <input id="reg-pass" type="password" name="password" class="form-control" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;">Create Free Account</button>
+      </form>
+
+      <p style="margin:1.2rem 0 0; text-align:center; font-size:0.9rem;">
+        Already registered? <a href="{{ url_for('login') }}"><strong>Sign In →</strong></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

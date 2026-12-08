@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Frequently Asked Questions — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Quick Answers</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>Clear, verified answers to the most common questions from 10th, PUC, Diploma, ITI, and college students.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    {% for item in faqs %}
+    <details class="faq-item" {% if loop.first %}open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">{{ item.a }}</div>
+    </details>
+    {% endfor %}
+    <div style="margin-top:2rem; text-align:center;">
+      <a href="{{ url_for('ask_mentor') }}" class="btn btn-green">Didn't find your answer? Ask a Mentor →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

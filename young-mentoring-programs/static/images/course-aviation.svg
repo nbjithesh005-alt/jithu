@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="AVIATION &amp; AEROSPACE">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="710" cy="70" r="110" fill="#10B981" fill-opacity="0.14"/>
+  <circle cx="80" cy="390" r="130" fill="#FFFFFF" fill-opacity="0.07"/>
+  
+            <circle cx="265" cy="235" r="95" fill="#FFFFFF" fill-opacity="0.14"/>
+            <path d="M190 250 L335 190 L290 265 L265 245 L245 272 L240 242 Z" fill="#FFFFFF"/>
+            <rect x="415" y="145" width="250" height="185" rx="16" fill="#FFFFFF" fill-opacity="0.95"/>
+            <rect x="445" y="178" width="180" height="14" rx="7" fill="#0C4A6E"/>
+            <rect x="445" y="210" width="150" height="10" rx="5" fill="#0284C7" fill-opacity="0.5"/>
+            <rect x="445" y="234" width="165" height="10" rx="5" fill="#0284C7" fill-opacity="0.5"/>
+            <rect x="445" y="270" width="140" height="32" rx="8" fill="#10B981"/>
+            <text x="515" y="291" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="sans-serif">DGCA • CPL • NDA</text>
+        
+  <text x="400" y="390" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">AVIATION &amp; AEROSPACE</text>
+  <text x="400" y="418" text-anchor="middle" fill="#E2E8F0" font-size="14" font-family="system-ui, -apple-system, sans-serif">Commercial Pilot • BBA Aviation • Aerospace Tech</text>
+</svg>

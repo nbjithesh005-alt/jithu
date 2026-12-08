@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ career.title }} — Career Guide — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">{{ career.category }}</span>
+    <h1>{{ career.title }}</h1>
+    <p>{{ career.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1.6rem;">
+      <button
+        type="button"
+        class="btn btn-outline {% if career.id in bookmarked_careers %}btn-saved{% endif %}"
+        data-bookmark-btn
+        data-item-type="career"
+        data-item-id="{{ career.id }}"
+      >{% if career.id in bookmarked_careers %}★ Saved to Dashboard{% else %}☆ Save Career for Later{% endif %}</button>
+      <a href="{{ url_for('ask_mentor') }}" class="btn btn-green">Ask a Mentor About This Career</a>
+      <a href="{{ url_for('careers') }}" class="btn btn-outline">← Back to Career Directory</a>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem; align-items:start;">
+      <div class="hero-media">
+        <img src="{{ career.image_path }}" alt="{{ career.title }}">
+      </div>
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.25rem; color:#0F3D75;">Role &amp; Qualifications</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>What the Profession Involves:</strong> {{ career.what_it_involves }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>Required Qualifications:</strong> {{ career.required_qualifications }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>Relevant Courses:</strong> {{ career.relevant_courses }}</p>
+        <p style="font-size:0.9rem; margin:0;"><strong>Necessary Skills:</strong> {{ career.necessary_skills }}</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.2rem; color:#0F3D75;">Exams &amp; Employment</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>Entrance Examinations:</strong> {{ career.entrance_exams }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>Employment Opportunities:</strong> {{ career.employment_opportunities }}</p>
+        <p style="font-size:0.9rem; margin:0;"><strong>Indicative Salary Range:</strong> {{ career.salary_range }}</p>
+      </div>
+
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.2rem; color:#047857;">Growth &amp; Step-by-Step Entry</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>Future Growth:</strong> {{ career.future_growth }}</p>
+        <div style="background:#ECFDF5; border-radius:10px; padding:1rem;">
+          <strong style="color:#047857;">How to Enter This Profession:</strong>
+          <p style="margin:0.35rem 0 0; font-size:0.9rem; color:#065F46;">{{ career.how_to_enter }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="source-box">
+        <strong>Reference Source:</strong> {{ career.official_source }} | <strong>Last Verified:</strong> {{ career.last_verified }}
+      </div>
+      <div class="disclaimer-box">
+        <strong>Guidance Note:</strong> Salary figures represent indicative Indian market ranges and depend on employer, city, skills, and performance. No employment or salary is guaranteed.
+      </div>
+    </div>
+
+    {% if related %}
+    <h3 class="section-title" style="font-size:1.35rem; margin-bottom:1rem;">More Careers in {{ career.category }}</h3>
+    <div class="grid-3">
+      {% for rc in related %}
+      <div class="card">
+        <div class="card-img-wrap"><img src="{{ rc.image_path }}" alt="{{ rc.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <h4 class="card-title">{{ rc.title }}</h4>
+          <p class="card-text">{{ rc.summary }}</p>
+          <a href="{{ url_for('career_detail', slug=rc.slug) }}" class="btn btn-sm btn-outline">View Guide →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

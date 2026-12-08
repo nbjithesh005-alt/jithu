@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Course Comparison Tool — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Side-by-Side Decision Matrix</span>
+    <h1>Compare Courses Side-by-Side</h1>
+    <p>Compare up to three courses across eligibility, duration, entrance exams, approximate fees, difficulty, career opportunities, and salary ranges.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="GET" action="{{ url_for('compare_courses') }}" class="filter-bar">
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="form-label" for="c1">Course 1</label>
+          <select id="c1" name="c1" class="form-control">
+            {% for c in all_courses %}
+            <option value="{{ c.slug }}" {% if c.slug == c1 %}selected{% endif %}>{{ c.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="c2">Course 2</label>
+          <select id="c2" name="c2" class="form-control">
+            {% for c in all_courses %}
+            <option value="{{ c.slug }}" {% if c.slug == c2 %}selected{% endif %}>{{ c.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="c3">Course 3 (Optional)</label>
+          <select id="c3" name="c3" class="form-control">
+            <option value="">— None —</option>
+            {% for c in all_courses %}
+            <option value="{{ c.slug }}" {% if c.slug == c3 %}selected{% endif %}>{{ c.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Compare Now</button>
+        </div>
+      </div>
+    </form>
+
+    {% if selected_courses %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">Parameter</th>
+            {% for sc in selected_courses %}
+            <th>
+              <a href="{{ url_for('course_detail', slug=sc.slug) }}">{{ sc.title }}</a>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Level &amp; Stream</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.level }} • {{ sc.stream }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Duration</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.duration }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Difficulty Level</strong></td>
+            {% for sc in selected_courses %}<td><span class="badge badge-amber">{{ sc.difficulty }}</span></td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Official Eligibility</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.eligibility }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Entrance Examinations</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.entrance_exams }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Approximate Fees</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.approx_fees }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Career Opportunities</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.career_opportunities }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Indicative Salary Range</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.salary_range }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Higher Education</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.higher_education }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <td><strong>Official Source</strong></td>
+            {% for sc in selected_courses %}<td>{{ sc.official_source }} ({{ sc.last_verified }})</td>{% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

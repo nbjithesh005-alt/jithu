@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="DESIGN &amp; CREATIVE MEDIA">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="710" cy="70" r="110" fill="#FDE047" fill-opacity="0.14"/>
+  <circle cx="80" cy="390" r="130" fill="#FFFFFF" fill-opacity="0.07"/>
+  
+            <rect x="150" y="132" width="260" height="210" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+            <circle cx="235" cy="215" r="46" fill="#3B82F6" fill-opacity="0.85"/>
+            <circle cx="290" cy="215" r="46" fill="#10B981" fill-opacity="0.80"/>
+            <circle cx="262" cy="260" r="46" fill="#F59E0B" fill-opacity="0.75"/>
+            <rect x="445" y="150" width="225" height="175" rx="16" fill="#0F172A" fill-opacity="0.75"/>
+            <rect x="475" y="182" width="165" height="65" rx="10" fill="#FFFFFF" fill-opacity="0.95"/>
+            <rect x="475" y="264" width="105" height="28" rx="8" fill="#10B981"/>
+            <text x="527" y="283" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="sans-serif">NID • UCEED</text>
+        
+  <text x="400" y="390" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">DESIGN &amp; CREATIVE MEDIA</text>
+  <text x="400" y="418" text-anchor="middle" fill="#E2E8F0" font-size="14" font-family="system-ui, -apple-system, sans-serif">B.Des • UI/UX • Graphic Design • Journalism</text>
+</svg>

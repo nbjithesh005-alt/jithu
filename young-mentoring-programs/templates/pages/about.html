@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About Us & Official Sources — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Mission &amp; Verification Charter</span>
+    <h1>About Youth Mentoring Programs</h1>
+    <p>Your Education. Your Choices. Your Future. — Making every verified educational pathway clear and accessible to students in Karnataka &amp; across India.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center; margin-bottom:2.5rem;">
+      <div>
+        <span class="eyebrow">Why We Exist</span>
+        <h2 class="section-title">No Student Should Miss an Opportunity Out of Unawareness</h2>
+        <p style="color:#334155; margin:0.8rem 0;">
+          {% if about_block %}{{ about_block.body }}{% else %}Millions of capable students make rushed educational decisions after 10th or 12th simply because clear, unbiased information about subject combinations, polytechnic lateral entry, ITI apprenticeships, scholarships, and alternative careers was never organized in one place.{% endif %}
+        </p>
+        <p style="color:#334155; margin:0;">
+          Youth Mentoring Programs brings together Karnataka-specific authorities and all-India frameworks in plain, student-friendly language — separating official rules from indicative fee/salary guidance.
+        </p>
+      </div>
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='images/hero-students.jpg') }}" alt="Indian students collaborating with mentors">
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.6rem;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:0.8rem;">Official Sources Referenced</h2>
+      <div class="grid-3" style="font-size:0.88rem; color:#334155;">
+        <ul style="margin:0; padding-left:1.1rem;">
+          <li>Karnataka Dept. of Pre-University Education (<a href="https://pue.karnataka.gov.in/" target="_blank" rel="noopener">pue.karnataka.gov.in</a>)</li>
+          <li>Dept. of Technical Education Karnataka (<a href="https://dtek.karnataka.gov.in/" target="_blank" rel="noopener">dtek.karnataka.gov.in</a>)</li>
+          <li>Karnataka Examinations Authority (<a href="https://cetonline.karnataka.gov.in/kea/" target="_blank" rel="noopener">KEA</a>)</li>
+          <li>Karnataka State Scholarship Portal (<a href="https://ssp.karnataka.gov.in/" target="_blank" rel="noopener">SSP</a>)</li>
+        </ul>
+        <ul style="margin:0; padding-left:1.1rem;">
+          <li>AICTE (<a href="https://www.aicte-india.org/" target="_blank" rel="noopener">aicte-india.org</a>)</li>
+          <li>UGC (<a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">ugc.gov.in</a>)</li>
+          <li>Directorate General of Training (<a href="https://www.dgt.gov.in/" target="_blank" rel="noopener">dgt.gov.in</a>)</li>
+          <li>NIOS (<a href="https://www.nios.ac.in/" target="_blank" rel="noopener">nios.ac.in</a>)</li>
+        </ul>
+        <ul style="margin:0; padding-left:1.1rem;">
+          <li>National Testing Agency (<a href="https://www.nta.ac.in/" target="_blank" rel="noopener">nta.ac.in</a>)</li>
+          <li>National Scholarship Portal (<a href="https://scholarships.gov.in/" target="_blank" rel="noopener">scholarships.gov.in</a>)</li>
+          <li>National Career Service (<a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">ncs.gov.in</a>)</li>
+          <li>NMC, BCI, COA, ICAI &amp; UPSC Official Portals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

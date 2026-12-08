@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Entrance Examination Directory — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">State &amp; National Gateways</span>
+    <h1>Entrance Examination Directory</h1>
+    <p>Verified eligibility, purpose, subjects, exam pattern, application workflow, official portals, and preparation strategy for KCET, COMEDK, JEE, NEET, CUET, NATA, CLAT, CA Foundation, NDA, DCET, GATE &amp; CAT.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="GET" action="{{ url_for('exams') }}" class="filter-bar">
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="form-label" for="exam-q">Search Exam</label>
+          <input id="exam-q" name="q" value="{{ q }}" class="form-control" placeholder="e.g., KCET, NEET, CLAT, NATA, DCET">
+        </div>
+        <div>
+          <label class="form-label" for="exam-lvl">Exam Stage / Level</label>
+          <select id="exam-lvl" name="level" class="form-control">
+            <option value="All" {% if active_level == 'All' %}selected{% endif %}>All Levels</option>
+            <option value="After 12th" {% if active_level == 'After 12th' %}selected{% endif %}>After 12th / PUC</option>
+            <option value="Diploma" {% if active_level == 'Diploma' %}selected{% endif %}>After Diploma (DCET)</option>
+            <option value="Graduation" {% if active_level == 'Graduation' %}selected{% endif %}>After Graduation (GATE/CAT/UPSC)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Filter</button>
+          <a href="{{ url_for('exams') }}" class="btn btn-outline">Reset</a>
+        </div>
+      </div>
+    </form>
+
+    <div style="display:flex; flex-direction:column; gap:1.3rem;">
+      {% for ex in exams %}
+      <article id="{{ ex.slug }}" class="card" style="padding:1.5rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:0.8rem; margin-bottom:0.8rem;">
+          <div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <span class="badge badge-blue">{{ ex.short_name }}</span>
+              <span class="badge badge-green">{{ ex.level }}</span>
+            </div>
+            <h2 style="margin:0; font-size:1.35rem; color:#0F3D75;">{{ ex.name }}</h2>
+            <p style="margin:0.2rem 0 0; font-size:0.86rem; color:#64748B;">Conducted by: <strong>{{ ex.conducting_body }}</strong></p>
+          </div>
+          <a href="{{ ex.official_website }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Official Website ↗</a>
+        </div>
+
+        <div class="grid-2" style="font-size:0.9rem; color:#334155;">
+          <div>
+            <p style="margin:0 0 0.55rem;"><strong>Purpose:</strong> {{ ex.purpose }}</p>
+            <p style="margin:0 0 0.55rem;"><strong>Official Eligibility:</strong> {{ ex.eligibility }}</p>
+            <p style="margin:0;"><strong>Subjects Tested:</strong> {{ ex.subjects }}</p>
+          </div>
+          <div>
+            <p style="margin:0 0 0.55rem;"><strong>Exam Structure &amp; Marking:</strong> {{ ex.exam_structure }}</p>
+            <p style="margin:0 0 0.55rem;"><strong>Application Process:</strong> {{ ex.application_process }}</p>
+            <p style="margin:0; color:#047857;"><strong>Preparation Guidance:</strong> {{ ex.preparation_guidance }}</p>
+          </div>
+        </div>
+        <div style="margin-top:0.9rem; padding-top:0.7rem; border-top:1px solid #F1F5F9; font-size:0.8rem; color:#64748B;">
+          Official Portal: <a href="{{ ex.official_website }}" target="_blank" rel="noopener">{{ ex.official_website }}</a> • Last Verified: {{ ex.last_verified }}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

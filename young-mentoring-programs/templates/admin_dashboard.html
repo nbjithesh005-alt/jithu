@@ -1,0 +1,451 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Authorized Administrator Console</span>
+    <h1>Admin Content &amp; Mentorship Dashboard</h1>
+    <p>Add, edit, or remove courses, colleges, entrance exams, scholarships, career guides, answer student enquiries, and update website content.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pill-tabs">
+      <a href="{{ url_for('admin_dashboard', tab='courses') }}" class="pill-tab {% if tab=='courses' %}active{% endif %}">Courses ({{ courses|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='colleges') }}" class="pill-tab {% if tab=='colleges' %}active{% endif %}">Colleges ({{ colleges|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='exams') }}" class="pill-tab {% if tab=='exams' %}active{% endif %}">Entrance Exams ({{ exams|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='scholarships') }}" class="pill-tab {% if tab=='scholarships' %}active{% endif %}">Scholarships ({{ scholarships|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='careers') }}" class="pill-tab {% if tab=='careers' %}active{% endif %}">Career Guides ({{ careers|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='enquiries') }}" class="pill-tab {% if tab=='enquiries' %}active{% endif %}">Student Enquiries ({{ enquiries|length }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='content') }}" class="pill-tab {% if tab=='content' %}active{% endif %}">Site Content</a>
+    </div>
+
+    {% if tab == 'courses' %}
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <h2 id="course-form-heading" class="section-title" style="font-size:1.25rem; margin-bottom:1rem;">Add / Edit Course</h2>
+      <form id="course-form" method="POST" action="{{ url_for('admin_save_course') }}">
+        <input type="hidden" name="id" id="cf-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Course Title</label><input name="title" id="cf-title" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Level</label><select name="level" id="cf-level" class="form-control"><option>After 10th</option><option selected>After 12th</option><option>After Graduation</option></select></div>
+          <div class="form-group"><label class="form-label">Stream</label><select name="stream" id="cf-stream" class="form-control"><option>Science</option><option>Commerce</option><option>Arts</option><option>Multi-Stream</option><option>Diploma</option><option>ITI</option><option>Postgraduate</option></select></div>
+          <div class="form-group"><label class="form-label">Category</label><input name="category" id="cf-category" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Duration</label><input name="duration" id="cf-duration" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Difficulty</label><input name="difficulty" id="cf-difficulty" class="form-control" value="Moderate"></div>
+          <div class="form-group"><label class="form-label">Entrance Exams</label><input name="entrance_exams" id="cf-exams" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Approx. Fees</label><input name="approx_fees" id="cf-fees" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Indicative Salary Range</label><input name="salary_range" id="cf-salary" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Image Path</label><input name="image_path" id="cf-img" class="form-control" value="/static/images/course-engineering.jpg"></div>
+          <div class="form-group"><label class="form-label">Official Source</label><input name="official_source" id="cf-source" class="form-control" value="UGC / AICTE"></div>
+          <div class="form-group"><label class="form-label">Source URL</label><input name="source_url" id="cf-url" class="form-control" value="https://www.ugc.gov.in/"></div>
+          <div class="form-group"><label class="form-label">Last Verified</label><input name="last_verified" id="cf-verified" class="form-control" value="December 2026"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Description</label><textarea name="description" id="cf-desc" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Official Eligibility</label><textarea name="eligibility" id="cf-elig" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Admission Procedure</label><textarea name="admission_procedure" id="cf-adm" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Subjects &amp; Syllabus</label><textarea name="subjects_overview" id="cf-subj" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">College Options</label><textarea name="college_options" id="cf-cols" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Career Opportunities</label><textarea name="career_opportunities" id="cf-cars" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Higher Education</label><textarea name="higher_education" id="cf-higher" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Pros &amp; Cons (use || separator)</label><textarea name="pros_cons" id="cf-pc" rows="2" class="form-control">Pros: Strong pathway || Cons: Competitive</textarea></div>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1rem; font-size:0.88rem; font-weight:700;">
+          <input type="checkbox" name="is_featured" id="cf-feat"> Feature on Homepage
+        </label>
+        <div>
+          <button type="submit" class="btn btn-primary">Save Course</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('course-form').reset(); document.getElementById('cf-id').value='';">Clear Form</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Course</th><th>Level / Stream</th><th>Duration</th><th>Verified</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for c in courses %}
+          <tr>
+            <td><strong>{{ c.title }}</strong></td>
+            <td>{{ c.level }} • {{ c.stream }}</td>
+            <td>{{ c.duration }}</td>
+            <td>{{ c.last_verified }}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick='editCourse({{ {
+                "id": c.id, "title": c.title, "level": c.level, "stream": c.stream,
+                "category": c.category, "duration": c.duration, "difficulty": c.difficulty,
+                "entrance_exams": c.entrance_exams, "approx_fees": c.approx_fees, "salary_range": c.salary_range,
+                "image_path": c.image_path, "official_source": c.official_source, "source_url": c.source_url,
+                "last_verified": c.last_verified, "description": c.description, "eligibility": c.eligibility,
+                "admission_procedure": c.admission_procedure, "subjects_overview": c.subjects_overview,
+                "college_options": c.college_options, "career_opportunities": c.career_opportunities,
+                "higher_education": c.higher_education, "pros_cons": c.pros_cons, "is_featured": c.is_featured
+              }|tojson }})'>Edit</button>
+              <form method="POST" action="{{ url_for('admin_delete_course', cid=c.id) }}" style="display:inline;" onsubmit="return confirm('Delete this course?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tab == 'colleges' %}
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <h2 class="section-title" style="font-size:1.25rem; margin-bottom:1rem;">Add / Edit Verified College</h2>
+      <form id="college-form" method="POST" action="{{ url_for('admin_save_college') }}">
+        <input type="hidden" name="id" id="col-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">College Name</label><input name="name" id="col-name" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">State</label><input name="state" id="col-state" class="form-control" value="Karnataka" required></div>
+          <div class="form-group"><label class="form-label">District</label><input name="district" id="col-dist" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Institution Type</label><select name="institution_type" id="col-type" class="form-control"><option>Government</option><option>Private</option><option>University</option><option>Polytechnic</option><option>ITI</option><option>Medical</option><option>Engineering</option><option>Commerce &amp; Arts</option></select></div>
+          <div class="form-group"><label class="form-label">Approx. Fees</label><input name="approx_fees" id="col-fees" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Budget Band</label><select name="budget_band" id="col-budget" class="form-control"><option>Low</option><option>Moderate</option><option>High</option></select></div>
+          <div class="form-group"><label class="form-label">Accreditation</label><input name="accreditation" id="col-acc" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Official Website</label><input name="official_website" id="col-web" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Last Verified</label><input name="last_verified" id="col-ver" class="form-control" value="December 2026"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Courses Offered</label><textarea name="courses_offered" id="col-crs" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Eligibility</label><textarea name="eligibility" id="col-elig" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Admission Procedure</label><textarea name="admission_procedure" id="col-adm" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Facilities</label><textarea name="facilities" id="col-fac" rows="2" class="form-control" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save College</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>College</th><th>Location</th><th>Type</th><th>Fees</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for col in colleges %}
+          <tr>
+            <td><strong>{{ col.name }}</strong></td>
+            <td>{{ col.district }}, {{ col.state }}</td>
+            <td>{{ col.institution_type }}</td>
+            <td>{{ col.approx_fees }}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick='editCollege({{ {
+                "id": col.id, "name": col.name, "state": col.state, "district": col.district,
+                "institution_type": col.institution_type, "approx_fees": col.approx_fees,
+                "budget_band": col.budget_band, "accreditation": col.accreditation,
+                "official_website": col.official_website, "last_verified": col.last_verified,
+                "courses_offered": col.courses_offered, "eligibility": col.eligibility,
+                "admission_procedure": col.admission_procedure, "facilities": col.facilities
+              }|tojson }})'>Edit</button>
+              <form method="POST" action="{{ url_for('admin_delete_college', cid=col.id) }}" style="display:inline;" onsubmit="return confirm('Delete this college?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tab == 'exams' %}
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <h2 class="section-title" style="font-size:1.25rem; margin-bottom:1rem;">Add / Update Entrance Exam</h2>
+      <form id="exam-form" method="POST" action="{{ url_for('admin_save_exam') }}">
+        <input type="hidden" name="id" id="ex-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Exam Full Name</label><input name="name" id="ex-name" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Short Name</label><input name="short_name" id="ex-short" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Level</label><input name="level" id="ex-lvl" class="form-control" value="National — After 12th"></div>
+          <div class="form-group"><label class="form-label">Conducting Body</label><input name="conducting_body" id="ex-body" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Subjects</label><input name="subjects" id="ex-subj" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Official Website</label><input name="official_website" id="ex-web" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Last Verified</label><input name="last_verified" id="ex-ver" class="form-control" value="December 2026"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Purpose</label><textarea name="purpose" id="ex-purp" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Eligibility</label><textarea name="eligibility" id="ex-elig" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Exam Structure</label><textarea name="exam_structure" id="ex-struct" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Application Process</label><textarea name="application_process" id="ex-app" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Preparation Guidance</label><textarea name="preparation_guidance" id="ex-prep" rows="2" class="form-control" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Entrance Exam</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Short Name</th><th>Full Name</th><th>Conducting Body</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for ex in exams %}
+          <tr>
+            <td><strong>{{ ex.short_name }}</strong></td>
+            <td>{{ ex.name }}</td>
+            <td>{{ ex.conducting_body }}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick='editExam({{ {
+                "id": ex.id, "name": ex.name, "short_name": ex.short_name, "level": ex.level,
+                "conducting_body": ex.conducting_body, "subjects": ex.subjects, "official_website": ex.official_website,
+                "last_verified": ex.last_verified, "purpose": ex.purpose, "eligibility": ex.eligibility,
+                "exam_structure": ex.exam_structure, "application_process": ex.application_process,
+                "preparation_guidance": ex.preparation_guidance
+              }|tojson }})'>Edit</button>
+              <form method="POST" action="{{ url_for('admin_delete_exam', eid=ex.id) }}" style="display:inline;" onsubmit="return confirm('Delete this exam?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tab == 'scholarships' %}
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <h2 class="section-title" style="font-size:1.25rem; margin-bottom:1rem;">Add / Edit Scholarship</h2>
+      <form id="sch-form" method="POST" action="{{ url_for('admin_save_scholarship') }}">
+        <input type="hidden" name="id" id="sc-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Scholarship Title</label><input name="title" id="sc-title" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Provider</label><input name="provider" id="sc-prov" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Category</label><select name="category" id="sc-cat" class="form-control"><option>State</option><option>National</option><option>Merit</option><option>Need-Based</option><option>Category-Specific</option><option>Fee Concession</option><option>Education Loan</option></select></div>
+          <div class="form-group"><label class="form-label">Typical Window</label><input name="typical_window" id="sc-win" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Official Website</label><input name="official_website" id="sc-web" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Last Verified</label><input name="last_verified" id="sc-ver" class="form-control" value="December 2026"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Eligibility</label><textarea name="eligibility" id="sc-elig" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Benefits</label><textarea name="benefit_summary" id="sc-ben" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Required Documents</label><textarea name="required_documents" id="sc-docs" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Application Process</label><textarea name="application_process" id="sc-app" rows="2" class="form-control" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Scholarship</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Scheme</th><th>Category</th><th>Window</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for sc in scholarships %}
+          <tr>
+            <td><strong>{{ sc.title }}</strong></td>
+            <td>{{ sc.category }}</td>
+            <td>{{ sc.typical_window }}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick='editScholarship({{ {
+                "id": sc.id, "title": sc.title, "provider": sc.provider, "category": sc.category,
+                "typical_window": sc.typical_window, "official_website": sc.official_website,
+                "last_verified": sc.last_verified, "eligibility": sc.eligibility,
+                "benefit_summary": sc.benefit_summary, "required_documents": sc.required_documents,
+                "application_process": sc.application_process
+              }|tojson }})'>Edit</button>
+              <form method="POST" action="{{ url_for('admin_delete_scholarship', sid=sc.id) }}" style="display:inline;" onsubmit="return confirm('Remove this scholarship?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tab == 'careers' %}
+    <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+      <h2 class="section-title" style="font-size:1.25rem; margin-bottom:1rem;">Publish / Edit Career Guide</h2>
+      <form id="career-form" method="POST" action="{{ url_for('admin_save_career') }}">
+        <input type="hidden" name="id" id="cr-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Career Title</label><input name="title" id="cr-title" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Category</label><input name="category" id="cr-cat" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Relevant Courses</label><input name="relevant_courses" id="cr-rel" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Entrance Exams</label><input name="entrance_exams" id="cr-ex" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Indicative Salary</label><input name="salary_range" id="cr-sal" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Image Path</label><input name="image_path" id="cr-img" class="form-control" value="/static/images/hero-students.jpg"></div>
+          <div class="form-group"><label class="form-label">Official Source</label><input name="official_source" id="cr-src" class="form-control" value="National Career Service"></div>
+          <div class="form-group"><label class="form-label">Last Verified</label><input name="last_verified" id="cr-ver" class="form-control" value="December 2026"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Summary</label><textarea name="summary" id="cr-sum" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">What It Involves</label><textarea name="what_it_involves" id="cr-inv" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Required Qualifications</label><textarea name="required_qualifications" id="cr-qual" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Necessary Skills</label><textarea name="necessary_skills" id="cr-sk" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Employment Opportunities</label><textarea name="employment_opportunities" id="cr-emp" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">Future Growth</label><textarea name="future_growth" id="cr-gr" rows="2" class="form-control" required></textarea></div>
+          <div class="form-group"><label class="form-label">How To Enter</label><textarea name="how_to_enter" id="cr-how" rows="2" class="form-control" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Publish Career Guide</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Career</th><th>Category</th><th>Salary Range</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for cr in careers %}
+          <tr>
+            <td><strong>{{ cr.title }}</strong></td>
+            <td>{{ cr.category }}</td>
+            <td>{{ cr.salary_range }}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick='editCareer({{ {
+                "id": cr.id, "title": cr.title, "category": cr.category, "relevant_courses": cr.relevant_courses,
+                "entrance_exams": cr.entrance_exams, "salary_range": cr.salary_range, "image_path": cr.image_path,
+                "official_source": cr.official_source, "last_verified": cr.last_verified, "summary": cr.summary,
+                "what_it_involves": cr.what_it_involves, "required_qualifications": cr.required_qualifications,
+                "necessary_skills": cr.necessary_skills, "employment_opportunities": cr.employment_opportunities,
+                "future_growth": cr.future_growth, "how_to_enter": cr.how_to_enter
+              }|tojson }})'>Edit</button>
+              <form method="POST" action="{{ url_for('admin_delete_career', crid=cr.id) }}" style="display:inline;" onsubmit="return confirm('Delete this career guide?');">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tab == 'enquiries' %}
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      {% for eq in enquiries %}
+      <div class="card" style="padding:1.4rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+          <div>
+            <strong>{{ eq.student_name }}</strong> ({{ eq.email }}) • <span class="badge badge-blue">{{ eq.education_stage }}</span> • <span class="badge badge-slate">{{ eq.topic }}</span>
+          </div>
+          <span class="badge {% if eq.status=='Answered' %}badge-green{% else %}badge-amber{% endif %}">{{ eq.status }}</span>
+        </div>
+        <p style="margin:0 0 0.8rem; color:#0F172A;"><strong>Question:</strong> {{ eq.question }}</p>
+        <form method="POST" action="{{ url_for('admin_reply_enquiry', qid=eq.id) }}">
+          <div class="form-group">
+            <label class="form-label">Mentor Response (Published when saved)</label>
+            <textarea name="mentor_reply" rows="3" class="form-control" placeholder="Write clear, official, helpful mentor guidance...">{{ eq.mentor_reply }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-sm btn-green">Save &amp; Publish Reply</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tab == 'content' %}
+    <div class="grid-2">
+      {% for sc in site_contents %}
+      <div class="card" style="padding:1.5rem;">
+        <form method="POST" action="{{ url_for('admin_save_content') }}">
+          <input type="hidden" name="content_key" value="{{ sc.content_key }}">
+          <span class="badge badge-blue" style="margin-bottom:0.5rem;">Key: {{ sc.content_key }}</span>
+          <div class="form-group">
+            <label class="form-label">Section Title</label>
+            <input name="title" class="form-control" value="{{ sc.title }}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Body Text</label>
+            <textarea name="body" rows="4" class="form-control" required>{{ sc.body }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Update Content</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+function editCourse(d) {
+  document.getElementById('cf-id').value = d.id;
+  document.getElementById('cf-title').value = d.title;
+  document.getElementById('cf-level').value = d.level;
+  document.getElementById('cf-stream').value = d.stream;
+  document.getElementById('cf-category').value = d.category;
+  document.getElementById('cf-duration').value = d.duration;
+  document.getElementById('cf-difficulty').value = d.difficulty;
+  document.getElementById('cf-exams').value = d.entrance_exams;
+  document.getElementById('cf-fees').value = d.approx_fees;
+  document.getElementById('cf-salary').value = d.salary_range;
+  document.getElementById('cf-img').value = d.image_path;
+  document.getElementById('cf-source').value = d.official_source;
+  document.getElementById('cf-url').value = d.source_url;
+  document.getElementById('cf-verified').value = d.last_verified;
+  document.getElementById('cf-desc').value = d.description;
+  document.getElementById('cf-elig').value = d.eligibility;
+  document.getElementById('cf-adm').value = d.admission_procedure;
+  document.getElementById('cf-subj').value = d.subjects_overview;
+  document.getElementById('cf-cols').value = d.college_options;
+  document.getElementById('cf-cars').value = d.career_opportunities;
+  document.getElementById('cf-higher').value = d.higher_education;
+  document.getElementById('cf-pc').value = d.pros_cons;
+  document.getElementById('cf-feat').checked = !!d.is_featured;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+function editCollege(d) {
+  document.getElementById('col-id').value = d.id;
+  document.getElementById('col-name').value = d.name;
+  document.getElementById('col-state').value = d.state;
+  document.getElementById('col-dist').value = d.district;
+  document.getElementById('col-type').value = d.institution_type;
+  document.getElementById('col-fees').value = d.approx_fees;
+  document.getElementById('col-budget').value = d.budget_band;
+  document.getElementById('col-acc').value = d.accreditation;
+  document.getElementById('col-web').value = d.official_website;
+  document.getElementById('col-ver').value = d.last_verified;
+  document.getElementById('col-crs').value = d.courses_offered;
+  document.getElementById('col-elig').value = d.eligibility;
+  document.getElementById('col-adm').value = d.admission_procedure;
+  document.getElementById('col-fac').value = d.facilities;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+function editExam(d) {
+  document.getElementById('ex-id').value = d.id;
+  document.getElementById('ex-name').value = d.name;
+  document.getElementById('ex-short').value = d.short_name;
+  document.getElementById('ex-lvl').value = d.level;
+  document.getElementById('ex-body').value = d.conducting_body;
+  document.getElementById('ex-subj').value = d.subjects;
+  document.getElementById('ex-web').value = d.official_website;
+  document.getElementById('ex-ver').value = d.last_verified;
+  document.getElementById('ex-purp').value = d.purpose;
+  document.getElementById('ex-elig').value = d.eligibility;
+  document.getElementById('ex-struct').value = d.exam_structure;
+  document.getElementById('ex-app').value = d.application_process;
+  document.getElementById('ex-prep').value = d.preparation_guidance;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+function editScholarship(d) {
+  document.getElementById('sc-id').value = d.id;
+  document.getElementById('sc-title').value = d.title;
+  document.getElementById('sc-prov').value = d.provider;
+  document.getElementById('sc-cat').value = d.category;
+  document.getElementById('sc-win').value = d.typical_window;
+  document.getElementById('sc-web').value = d.official_website;
+  document.getElementById('sc-ver').value = d.last_verified;
+  document.getElementById('sc-elig').value = d.eligibility;
+  document.getElementById('sc-ben').value = d.benefit_summary;
+  document.getElementById('sc-docs').value = d.required_documents;
+  document.getElementById('sc-app').value = d.application_process;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+function editCareer(d) {
+  document.getElementById('cr-id').value = d.id;
+  document.getElementById('cr-title').value = d.title;
+  document.getElementById('cr-cat').value = d.category;
+  document.getElementById('cr-rel').value = d.relevant_courses;
+  document.getElementById('cr-ex').value = d.entrance_exams;
+  document.getElementById('cr-sal').value = d.salary_range;
+  document.getElementById('cr-img').value = d.image_path;
+  document.getElementById('cr-src').value = d.official_source;
+  document.getElementById('cr-ver').value = d.last_verified;
+  document.getElementById('cr-sum').value = d.summary;
+  document.getElementById('cr-inv').value = d.what_it_involves;
+  document.getElementById('cr-qual').value = d.required_qualifications;
+  document.getElementById('cr-sk').value = d.necessary_skills;
+  document.getElementById('cr-emp').value = d.employment_opportunities;
+  document.getElementById('cr-gr').value = d.future_growth;
+  document.getElementById('cr-how').value = d.how_to_enter;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+</script>
+{% endblock %}

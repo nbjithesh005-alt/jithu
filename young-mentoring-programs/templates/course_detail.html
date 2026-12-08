@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.7rem;">
+      <span class="badge badge-green">{{ course.level }}</span>
+      <span class="badge badge-blue">{{ course.stream }}</span>
+      <span class="badge" style="background:rgba(255,255,255,0.2); color:#FFF;">{{ course.duration }}</span>
+    </div>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:1.8rem;">
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button
+          type="button"
+          class="btn btn-outline {% if course.id in bookmarked_courses %}btn-saved{% endif %}"
+          data-bookmark-btn
+          data-item-type="course"
+          data-item-id="{{ course.id }}"
+        >{% if course.id in bookmarked_courses %}★ Saved to Dashboard{% else %}☆ Save for Later{% endif %}</button>
+        <a href="{{ url_for('compare_courses', c1=course.slug) }}" class="btn btn-primary">Compare With Another Course</a>
+        <a href="{{ url_for('ask_mentor') }}" class="btn btn-green">Ask a Mentor About This Course</a>
+      </div>
+      <span class="badge badge-slate">Difficulty: {{ course.difficulty }}</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem; align-items:start;">
+      <div class="hero-media">
+        <img src="{{ course.image_path }}" alt="{{ course.title }}">
+      </div>
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.25rem; color:#0F3D75;">1–5. Core Program Overview</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>1. Course Description:</strong> {{ course.description }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>2. Official Eligibility:</strong> {{ course.eligibility }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>3. Admission Procedure:</strong> {{ course.admission_procedure }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.7rem;"><strong>4. Entrance Examinations:</strong> {{ course.entrance_exams }}</p>
+        <p style="font-size:0.9rem; margin:0;"><strong>5. Duration:</strong> {{ course.duration }}</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.2rem; color:#0F3D75;">6–8. Curriculum, Fees &amp; Colleges</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>6. Subjects &amp; Syllabus Overview:</strong> {{ course.subjects_overview }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>7. Approximate Fees (Indicative):</strong> {{ course.approx_fees }}</p>
+        <p style="font-size:0.9rem; margin:0;"><strong>8. Government &amp; Private College Options:</strong> {{ course.college_options }}</p>
+      </div>
+
+      <div class="card" style="padding:1.4rem;">
+        <h2 style="margin:0 0 0.8rem; font-size:1.2rem; color:#047857;">9–11. Careers, Salaries &amp; Higher Studies</h2>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>9. Career Opportunities:</strong> {{ course.career_opportunities }}</p>
+        <p style="font-size:0.9rem; margin:0 0 0.75rem;"><strong>10. Expected Salary Ranges in India (Indicative):</strong> {{ course.salary_range }}</p>
+        <p style="font-size:0.9rem; margin:0;"><strong>11. Higher Education Options:</strong> {{ course.higher_education }}</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.4rem; margin-bottom:2rem;">
+      <h2 style="margin:0 0 0.8rem; font-size:1.2rem; color:#0F3D75;">12. Advantages &amp; Disadvantages (General Guidance)</h2>
+      <div class="grid-2">
+        <div style="background:#ECFDF5; border-radius:10px; padding:1rem;">
+          <strong style="color:#047857;">Advantages</strong>
+          <p style="margin:0.35rem 0 0; font-size:0.9rem; color:#065F46;">{{ pros }}</p>
+        </div>
+        <div style="background:#FFFBEB; border-radius:10px; padding:1rem;">
+          <strong style="color:#92400E;">Considerations / Disadvantages</strong>
+          <p style="margin:0.35rem 0 0; font-size:0.9rem; color:#78350F;">{{ cons }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="source-box">
+        <strong>Official Source &amp; Verification:</strong><br>
+        Source: <a href="{{ course.source_url }}" target="_blank" rel="noopener">{{ course.official_source }}</a><br>
+        Last Verified: <strong>{{ course.last_verified }}</strong>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Important Clarity Note:</strong> Official eligibility norms are governed by statutory bodies and universities; fee figures and salary ranges are indicative approximations, and institution-specific admission rules may vary. Admission or employment is never guaranteed.
+      </div>
+    </div>
+
+    {% if related %}
+    <div>
+      <h3 class="section-title" style="font-size:1.4rem; margin-bottom:1rem;">Related Courses in {{ course.stream }}</h3>
+      <div class="grid-3">
+        {% for rc in related %}
+        <div class="card">
+          <div class="card-img-wrap"><img src="{{ rc.image_path }}" alt="{{ rc.title }}" loading="lazy"></div>
+          <div class="card-body">
+            <h4 class="card-title">{{ rc.title }}</h4>
+            <p class="card-text">{{ rc.duration }}</p>
+            <div class="card-footer">
+              <a href="{{ url_for('course_detail', slug=rc.slug) }}" class="btn btn-sm btn-outline">View Guide →</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

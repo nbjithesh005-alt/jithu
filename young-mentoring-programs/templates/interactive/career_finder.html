@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Interactive Career Finder — Youth Mentoring Programs{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-green">Personalized Pathway Recommender</span>
+    <h1>Interactive Career Finder</h1>
+    <p>Tell us your current stage, interests, preferred subjects, and goals — get tailored Karnataka &amp; all-India course, stream, and career recommendations.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:980px;">
+    <div class="card" style="padding:1.7rem; margin-bottom:2rem;">
+      <form method="POST" action="{{ url_for('career_finder') }}">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="cf-stage">1. Current Education Stage</label>
+            <select id="cf-stage" name="stage" class="form-control">
+              <option value="after_10th" {% if selected.get('stage')=='after_10th' %}selected{% endif %}>Completing / Completed 10th (SSLC)</option>
+              <option value="after_12th" {% if selected.get('stage')=='after_12th' %}selected{% endif %}>Completing / Completed 2nd PUC / 12th</option>
+              <option value="diploma_iti" {% if selected.get('stage')=='diploma_iti' %}selected{% endif %}>Diploma / ITI Student</option>
+              <option value="graduate" {% if selected.get('stage')=='graduate' %}selected{% endif %}>College Graduate</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cf-interest">2. Primary Area of Interest</label>
+            <select id="cf-interest" name="interest" class="form-control">
+              <option value="tech" {% if selected.get('interest')=='tech' %}selected{% endif %}>Technology, Software, AI &amp; Engineering</option>
+              <option value="healthcare" {% if selected.get('interest')=='healthcare' %}selected{% endif %}>Medicine, Healthcare, Biology &amp; Pharmacy</option>
+              <option value="finance" {% if selected.get('interest')=='finance' %}selected{% endif %}>Finance, Accounting, Business &amp; Banking</option>
+              <option value="law_policy" {% if selected.get('interest')=='law_policy' %}selected{% endif %}>Law, Civil Services (IAS/KAS) &amp; Journalism</option>
+              <option value="creative" {% if selected.get('interest')=='creative' %}selected{% endif %}>Architecture, UI/UX Design &amp; Hospitality</option>
+              <option value="hands_on" {% if selected.get('interest')=='hands_on' %}selected{% endif %}>Hands-on Technical Trades, Machines, Agri &amp; Aviation</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cf-subject">3. Strongest Subject / Strength</label>
+            <select id="cf-subject" name="subject" class="form-control">
+              <option value="maths" {% if selected.get('subject')=='maths' %}selected{% endif %}>Mathematics &amp; Logical Problem Solving</option>
+              <option value="bio" {% if selected.get('subject')=='bio' %}selected{% endif %}>Biology, Chemistry &amp; Life Sciences</option>
+              <option value="commerce" {% if selected.get('subject')=='commerce' %}selected{% endif %}>Numbers, Accounting &amp; Business Logic</option>
+              <option value="communication" {% if selected.get('subject')=='communication' %}selected{% endif %}>Reading, Writing, Debate &amp; Social Issues</option>
+              <option value="practical" {% if selected.get('subject')=='practical' %}selected{% endif %}>Building Things, Tools, Sketching &amp; Fieldwork</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cf-goal">4. Preferred Timeline / Goal</label>
+            <select id="cf-goal" name="goal" class="form-control">
+              <option value="degree" {% if selected.get('goal')=='degree' %}selected{% endif %}>Full Professional University Degree</option>
+              <option value="fast_job" {% if selected.get('goal')=='fast_job' %}selected{% endif %}>Fast Skill Readiness / Early Employment</option>
+              <option value="govt" {% if selected.get('goal')=='govt' %}selected{% endif %}>Government / Civil / Defence Services</option>
+              <option value="startup" {% if selected.get('goal')=='startup' %}selected{% endif %}>Business / Independent Practice</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-green btn-lg">Get My Recommended Pathways →</button>
+      </form>
+    </div>
+
+    {% if recommendations %}
+    <div class="source-box" style="margin-bottom:1.8rem; font-size:0.96rem;">
+      <strong>Recommended Stream / Entry Guidance:</strong> {{ recommendations.stream_advice }}
+    </div>
+
+    <h2 class="section-title" style="margin-bottom:1rem;">Recommended Courses For You</h2>
+    <div class="grid-2" style="margin-bottom:2rem;">
+      {% for c in recommendations.courses %}
+      <div class="card">
+        <div class="card-img-wrap"><img src="{{ c.image_path }}" alt="{{ c.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-blue">{{ c.level }} • {{ c.stream }}</span>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.description }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('course_detail', slug=c.slug) }}" class="btn btn-sm btn-primary">Explore Course →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title" style="margin-bottom:1rem;">Recommended Careers To Explore</h2>
+    <div class="grid-2">
+      {% for cr in recommendations.careers %}
+      <div class="card">
+        <div class="card-img-wrap"><img src="{{ cr.image_path }}" alt="{{ cr.title }}" loading="lazy"></div>
+        <div class="card-body">
+          <span class="badge badge-green">{{ cr.category }}</span>
+          <h3 class="card-title">{{ cr.title }}</h3>
+          <p class="card-text">{{ cr.summary }}</p>
+          <div class="card-footer">
+            <a href="{{ url_for('career_detail', slug=cr.slug) }}" class="btn btn-sm btn-outline">Career Guide →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

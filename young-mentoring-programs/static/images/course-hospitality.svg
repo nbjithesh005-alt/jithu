@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="HOSPITALITY &amp; MANAGEMENT">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="710" cy="70" r="110" fill="#FBBF24" fill-opacity="0.14"/>
+  <circle cx="80" cy="390" r="130" fill="#FFFFFF" fill-opacity="0.07"/>
+  
+            <rect x="165" y="145" width="230" height="185" rx="16" fill="#FFFFFF" fill-opacity="0.95"/>
+            <path d="M210 255 C210 205 350 205 350 255 Z" fill="#0F766E"/>
+            <circle cx="280" cy="202" r="10" fill="#F59E0B"/>
+            <rect x="198" y="262" width="164" height="14" rx="7" fill="#1D4ED8"/>
+            <rect x="435" y="155" width="220" height="165" rx="16" fill="#0F172A" fill-opacity="0.72"/>
+            <rect x="462" y="188" width="165" height="14" rx="7" fill="#FFFFFF"/>
+            <rect x="462" y="218" width="135" height="10" rx="5" fill="#99F6E4"/>
+            <rect x="462" y="254" width="150" height="34" rx="8" fill="#10B981"/>
+            <text x="537" y="276" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="sans-serif">NCHMCT • BHM</text>
+        
+  <text x="400" y="390" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">HOSPITALITY &amp; MANAGEMENT</text>
+  <text x="400" y="418" text-anchor="middle" fill="#E2E8F0" font-size="14" font-family="system-ui, -apple-system, sans-serif">BHM • Hotel Operations • Culinary • Tourism</text>
+</svg>
